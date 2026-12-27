@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Luyện Hóa Đại Cương &amp; Hữu Cơ HUBT — CBT Pro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: rgb(37 99 235);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .dark .tab-btn[aria-selected="true"] {
+      background-color: rgb(59 130 246);
+    }
+    .option-card { transition: all 0.15s ease; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+          H₂
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-base sm:text-lg leading-tight truncate">Ôn Luyện Hóa HUBT — CBT Pro</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">194 câu chuẩn hóa (84 Vô cơ – Đại cương · 110 Hữu cơ)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-theme" type="button" title="Đổi giao diện Sáng / Tối"
+          class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          🌙 Tối
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+      <button type="button" role="tab" data-tab="plan" aria-selected="true"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        🎯 Lộ trình
+      </button>
+      <button type="button" role="tab" data-tab="memorize" aria-selected="false"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        🧠 Ghi nhớ (Biết đáp án ngay)
+      </button>
+      <button type="button" role="tab" data-tab="practice" aria-selected="false"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        ✍️ Luyện tập (Chọn là biết)
+      </button>
+      <button type="button" role="tab" data-tab="exam" aria-selected="false"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        ⏱️ Thi thật CBT
+      </button>
+      <button type="button" role="tab" data-tab="lookup" aria-selected="false"
+        class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        🔍 Tra cứu &amp; Bẫy đề gốc
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
+    <!-- TAB 1: PLAN & DASHBOARD -->
+    <section id="panel-plan" class="tab-panel space-y-6 fade-in">
+      <!-- Readiness Hero Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+              Lộ trình 4 bước · Tự lưu tiến độ
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Độ sẵn sàng đi thi của bạn</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Đã gộp sạch trùng lặp từ 3 nguồn (Web 74 câu + PDF Vô cơ 84 câu + PDF Hữu cơ 180 câu) còn <strong>194 câu đủ dữ kiện</strong>.
+            </p>
+          </div>
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="text-right">
+              <div id="readiness-pct" class="text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400">0%</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Mức sẵn sàng</div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-4">
+          <div id="readiness-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Đã thuộc (Ghi nhớ)</div>
+            <div id="stat-mastered" class="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0 / 194</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Câu đang làm sai</div>
+            <div id="stat-wrong" class="text-xl font-bold text-rose-600 dark:text-rose-400 mt-0.5">0 câu</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Điểm thi thử cao nhất</div>
+            <div id="stat-best-exam" class="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">—</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Lỗi đề gốc đã sửa</div>
+            <div class="text-xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">8 câu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Checklist -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" id="step-btn-1" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400">Bước 1</span>
+            <span id="step-badge-1" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cần xem</span>
+          </div>
+          <h3 class="font-bold mt-2">Đọc Bẫy &amp; Lỗi đề gốc</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tránh học vẹt 8 đáp án bị đánh sai trong bản PDF gốc.</p>
+        </button>
+        <button type="button" id="step-btn-2" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 transition shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wide text-blue-600 dark:text-blue-400">Bước 2</span>
+            <span id="step-badge-2" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0%</span>
+          </div>
+          <h3 class="font-bold mt-2">Chế độ Ghi nhớ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Xem đáp án đúng ngay + Công thức vàng để nạp kiến thức nhanh.</p>
+        </button>
+        <button type="button" id="step-btn-3" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 transition shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Bước 3</span>
+            <span id="step-badge-3" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Sẵn sàng</span>
+          </div>
+          <h3 class="font-bold mt-2">Chế độ Luyện tập</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chọn đáp án biết đúng/sai ngay, tráo A/B/C/D &amp; lọc câu sai.</p>
+        </button>
+        <button type="button" id="step-btn-4" class="text-left p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">Bước 4</span>
+            <span id="step-badge-4" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Chưa thi</span>
+          </div>
+          <h3 class="font-bold mt-2">Thi thật bấm giờ</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Đếm ngược, ẩn đáp án, gắn cờ, nộp bài chấm thang điểm 10.</p>
+        </button>
+      </div>
+
+      <!-- Per-Topic Mastery Grid -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-lg">Tiến độ theo 11 chuyên đề</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm trực tiếp vào chuyên đề để mở Chế độ Ghi nhớ hoặc Luyện tập.</p>
+          </div>
+          <button type="button" id="btn-reset-progress" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+            Đặt lại tiến độ
+          </button>
+        </div>
+        <div id="topic-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MEMORIZE MODE (BIẾT CÂU ĐÚNG NGAY) -->
+    <section id="panel-memorize" class="tab-panel hidden space-y-5 fade-in">
+      <!-- Golden Rules Accordion -->
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-900 rounded-2xl border border-blue-200/70 dark:border-slate-800 p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg text-blue-900 dark:text-blue-300">⚡ Công thức vàng &amp; Mẹo nhớ nhanh</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Tóm tắt cốt lõi cho cả Vô cơ – Đại cương và Hóa Hữu cơ 1</p>
+          </div>
+          <button type="button" id="btn-toggle-rules" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 hover:bg-blue-100/50 transition">
+            Mở xem
+          </button>
+        </div>
+        <div id="golden-rules-body" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-xs uppercase text-blue-600 dark:text-blue-400 mb-2">1. Nhiệt động học</h4>
+            <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• <strong>Hệ kín:</strong> trao đổi năng lượng, không trao đổi chất. <strong>Cô lập:</strong> không cả 2.</li>
+              <li>• <strong>ΔH &gt; 0:</strong> thu nhiệt; <strong>ΔH &lt; 0:</strong> tỏa nhiệt.</li>
+              <li>• <strong>ΔG &lt; 0:</strong> tự xảy ra; <strong>ΔG = 0:</strong> cân bằng; <strong>ΔG &gt; 0:</strong> không tự xảy ra.</li>
+              <li>• <strong>ΔS &lt; 0:</strong> hệ trật tự hơn (giảm hỗn loạn).</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-xs uppercase text-emerald-600 dark:text-emerald-400 mb-2">2. Dung dịch &amp; Đương lượng</h4>
+            <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• <strong>Raoult:</strong> ΔT<sub>s</sub> = K<sub>s</sub>·C<sub>m</sub>; ΔT<sub>đ</sub> = K<sub>đ</sub>·C<sub>m</sub>; T<sub>s(dd)</sub> &gt; T<sub>s(dm)</sub>.</li>
+              <li>• <strong>Van't Hoff:</strong> π = R·C·T (không điện ly); π = i·R·C·T (điện ly).</li>
+              <li>• <strong>Đương lượng:</strong> N<sub>A</sub>·V<sub>A</sub> = N<sub>B</sub>·V<sub>B</sub>; C<sub>N</sub> = m·1000/(E·V).</li>
+              <li>• <strong>Thẩm thấu:</strong> dung môi đi từ nồng độ thấp → cao.</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-xs uppercase text-violet-600 dark:text-violet-400 mb-2">3. Lai hóa &amp; Hiệu ứng</h4>
+            <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• <strong>sp³:</strong> nối đơn, 109°28′, tứ diện. <strong>sp²:</strong> nối đôi, 120°, tam giác.</li>
+              <li>• <strong>sp:</strong> nối ba, 180°, đường thẳng, liên kết C–C ngắn nhất.</li>
+              <li>• <strong>Cảm ứng (I):</strong> truyền qua σ, tắt dần theo mạch C.</li>
+              <li>• <strong>Liên hợp (M):</strong> truyền qua π/p, không tắt dần theo mạch.</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-xs uppercase text-amber-600 dark:text-amber-400 mb-2">4. Acid–Base &amp; Hückel</h4>
+            <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>• <strong>Brønsted:</strong> Acid cho H⁺, Base nhận H⁺.</li>
+              <li>• <strong>Lewis:</strong> Acid nhận cặp e (BF₃, AlCl₃, SnCl₂), Base cho cặp e.</li>
+              <li>• <strong>Quy tắc Hückel:</strong> vòng phẳng, liên hợp kín, <strong>4n + 2</strong> electron π.</li>
+              <li>• <strong>Đệm acid:</strong> acid yếu + muối của nó; <strong>Đệm base:</strong> base yếu + muối.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memorize Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="mem-group" class="px-3 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+              <option value="ALL">Tất cả (194 câu)</option>
+              <option value="Hóa Đại Cương – Vô Cơ">Hóa Đại Cương – Vô Cơ (84 câu)</option>
+              <option value="Hóa Hữu Cơ 1">Hóa Hữu Cơ 1 (110 câu)</option>
+            </select>
+            <select id="mem-topic" class="px-3 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium max-w-xs">
+              <option value="ALL">Mọi chuyên đề</option>
+            </select>
+            <select id="mem-status" class="px-3 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="UNMASTERED">Chưa thuộc</option>
+              <option value="MASTERED">Đã thuộc</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
+            <button type="button" id="mem-view-list" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm">
+              📋 Danh sách (Hiện đáp án)
+            </button>
+            <button type="button" id="mem-view-card" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-300">
+              🃏 Thẻ từng câu
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span id="mem-count-label">Đang hiển thị 194 câu</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="mem-hide-wrong-opts" type="checkbox" class="rounded border-slate-300 text-blue-600" />
+            <span>Chỉ hiện câu hỏi &amp; đáp án đúng (học siêu tốc)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Memorize List View -->
+      <div id="mem-list-container" class="space-y-3"></div>
+
+      <!-- Memorize Card View -->
+      <div id="mem-card-container" class="hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm max-w-3xl mx-auto">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+            <span id="mem-card-meta" class="font-semibold">Câu 1 / 194</span>
+            <span id="mem-card-topic" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-medium"></span>
+          </div>
+          <h3 id="mem-card-q" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+          <div id="mem-card-opts" class="mt-4 space-y-2"></div>
+          <div id="mem-card-exp" class="mt-4 hidden p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <button type="button" id="mem-card-prev" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← Trước</button>
+              <button type="button" id="mem-card-next" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Sau →</button>
+            </div>
+            <button type="button" id="mem-card-master" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+              ✓ Đánh dấu đã thuộc
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE MODE (CHỌN LÀ BIẾT ĐÁP ÁN NGAY) -->
+    <section id="panel-practice" class="tab-panel hidden space-y-5 fade-in">
+      <!-- Practice Setup Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="prac-filter" class="px-3 py-2 rounded-lg text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium max-w-xs">
+            <option value="ALL">Tất cả 194 câu</option>
+            <option value="GROUP:Hóa Đại Cương – Vô Cơ">Hóa Đại Cương – Vô Cơ (84 câu)</option>
+            <option value="GROUP:Hóa Hữu Cơ 1">Hóa Hữu Cơ 1 (110 câu)</option>
+            <option value="WRONG">🔴 Chỉ làm câu đã sai</option>
+            <option value="UNMASTERED">🟡 Chỉ làm câu chưa thuộc</option>
+          </select>
+          <button type="button" id="prac-restart" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">
+            🔀 Bắt đầu / Tráo lại
+          </button>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-600 dark:text-emerald-400">Đúng: <strong id="prac-right">0</strong></span>
+          <span class="text-rose-600 dark:text-rose-400">Sai: <strong id="prac-wrong">0</strong></span>
+          <span class="text-slate-500">Tiến độ: <strong id="prac-progress">0/0</strong></span>
+        </div>
+      </div>
+
+      <!-- Practice Question Card -->
+      <div id="prac-empty" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
+        <div class="text-3xl mb-2">🎉</div>
+        <h3 class="font-bold text-lg">Không còn câu nào trong bộ lọc này!</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Hãy chọn chuyên đề khác hoặc làm lại toàn bộ ngân hàng 194 câu.</p>
+      </div>
+
+      <div id="prac-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="prac-q-idx" class="font-bold text-blue-600 dark:text-blue-400">Câu 1 / 194</span>
+            <span id="prac-q-id" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono"></span>
+          </div>
+          <span id="prac-q-topic" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-medium"></span>
+        </div>
+
+        <h3 id="prac-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+
+        <div id="prac-opts" class="mt-4 space-y-2.5"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="prac-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm space-y-1.5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <button type="button" id="prac-prev" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← Câu trước</button>
+            <button type="button" id="prac-next" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700">Câu tiếp →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="prac-toggle-master" class="px-3 py-2 rounded-lg text-xs font-semibold border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40">
+              ✓ Đánh dấu đã thuộc
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-3">Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">1–5</kbd> chọn đáp án · <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">→</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Enter</kbd> chuyển câu</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: REAL EXAM MODE (THI THẬT CBT) -->
+    <section id="panel-exam" class="tab-panel hidden space-y-5 fade-in">
+      <!-- Exam Setup Screen -->
+      <div id="exam-setup" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">⏱️</div>
+          <div>
+            <h2 class="text-xl font-extrabold">Phòng Thi Thử CBT — Chuẩn Thi Thật</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Bấm giờ đếm ngược · Ẩn đáp án cho tới khi nộp bài · Gắn cờ xem lại · Tự lưu khi F5</p>
+          </div>
+        </div>
+
+        <div id="exam-resume-banner" class="hidden mb-5 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm">
+            <strong class="text-amber-800 dark:text-amber-300">Bạn có bài thi đang làm dở!</strong>
+            <p id="exam-resume-info" class="text-xs text-amber-700 dark:text-amber-400 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-resume-exam" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700">Tiếp tục thi</button>
+            <button type="button" id="btn-discard-exam" class="px-3 py-2 rounded-lg text-xs font-semibold border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300">Hủy bài cũ</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <button type="button" data-preset="mix50" class="exam-preset p-4 rounded-xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30 text-left transition">
+            <div class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">Đề tổng hợp</div>
+            <div class="font-extrabold text-base mt-1">50 câu · 45 phút</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gồm cả Vô cơ – Đại cương và Hữu cơ</p>
+          </button>
+          <button type="button" data-preset="vc40" class="exam-preset p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-left transition">
+            <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Chuyên đề Vô cơ</div>
+            <div class="font-extrabold text-base mt-1">40 câu · 35 phút</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chỉ Hóa Đại Cương – Vô Cơ</p>
+          </button>
+          <button type="button" data-preset="hc40" class="exam-preset p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-left transition">
+            <div class="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase">Chuyên đề Hữu cơ</div>
+            <div class="font-extrabold text-base mt-1">40 câu · 35 phút</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chỉ Hóa Hữu Cơ 1 (đủ dữ kiện)</p>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+          <div>
+            <label for="exam-scope" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Phạm vi đề</label>
+            <select id="exam-scope" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <option value="ALL">Tổng hợp (Vô cơ + Hữu cơ)</option>
+              <option value="Hóa Đại Cương – Vô Cơ">Hóa Đại Cương – Vô Cơ (84 câu)</option>
+              <option value="Hóa Hữu Cơ 1">Hóa Hữu Cơ 1 (110 câu)</option>
+            </select>
+          </div>
+          <div>
+            <label for="exam-count" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Số câu hỏi</label>
+            <input id="exam-count" type="number" min="10" max="194" value="50" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label for="exam-minutes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Thời gian (phút)</label>
+            <input id="exam-minutes" type="number" min="5" max="180" value="45" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <button type="button" id="btn-start-exam" class="w-full mt-5 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md transition">
+          🚀 Bắt đầu làm bài thi ngay
+        </button>
+
+        <!-- Recent Exam History -->
+        <div id="exam-history-wrap" class="hidden mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-sm mb-2.5">Lịch sử thi thử gần đây</h3>
+          <div id="exam-history-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Exam Active Screen -->
+      <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Main Question Area -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+              <span id="exam-timer" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-mono font-extrabold text-base border border-rose-200 dark:border-rose-800">
+                45:00
+              </span>
+              <span id="exam-answered-count" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">Đã làm: 0 / 50</span>
+            </div>
+            <button type="button" id="btn-submit-exam" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+              Nộp bài thi
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
+              <span id="exam-q-label" class="font-bold text-blue-600 dark:text-blue-400">Câu 1 / 50</span>
+              <button type="button" id="exam-flag-btn" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">
+                🚩 Gắn cờ xem lại
+              </button>
+            </div>
+            <h3 id="exam-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+            <div id="exam-opts" class="mt-4 space-y-2.5"></div>
+
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <button type="button" id="exam-prev" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← Câu trước</button>
+              <button type="button" id="exam-next" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700">Câu tiếp →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <div class="lg:col-span-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm sticky top-28">
+            <h4 class="font-bold text-sm mb-3">Bảng câu hỏi</h4>
+            <div id="exam-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-80 overflow-y-auto pr-1"></div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Đã chọn</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Gắn cờ</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Result & Review Screen -->
+      <div id="exam-result" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400">Kết quả bài thi CBT</span>
+              <h2 class="text-2xl font-extrabold mt-1">Điểm số: <span id="res-score" class="text-blue-600 dark:text-blue-400">0.0 / 10</span></h2>
+              <p id="res-summary" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-exam-practice-wrong" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white hover:bg-rose-700">
+                Ôn ngay các câu sai
+              </button>
+              <button type="button" id="btn-exam-new" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700">
+                Thi đề mới
+              </button>
+            </div>
+          </div>
+
+          <div id="res-topic-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-5"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-base">Xem lại chi tiết bài làm</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-rev="ALL" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white">Tất cả</button>
+            <button type="button" data-rev="WRONG" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800">Chỉ câu sai</button>
+            <button type="button" data-rev="FLAGGED" class="rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800">Câu gắn cờ</button>
+          </div>
+        </div>
+
+        <div id="res-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LOOKUP & ERRATA -->
+    <section id="panel-lookup" class="tab-panel hidden space-y-6 fade-in">
+      <!-- Errata Warning Box -->
+      <div class="bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-800/70 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-lg text-amber-900 dark:text-amber-300">⚠️ Bẫy &amp; Lỗi tài liệu gốc (Đã kiểm duyệt)</h2>
+            <p class="text-xs sm:text-sm text-amber-800/80 dark:text-amber-200/80">Các câu có đáp án sai hoặc mâu thuẫn trong PDF/Web gốc đã được chuẩn hóa lại trong app này.</p>
+          </div>
+          <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 transition">
+            ⬇️ Tải ngân hàng 194 câu (JSON)
+          </button>
+        </div>
+        <div id="errata-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <p class="text-xs text-amber-800/80 dark:text-amber-300/80 pt-1">
+          <strong>Lưu ý về 69 câu Hữu cơ bị thiếu hình:</strong> Khi xuất PDF từ EduQuiz, 69 câu hỏi danh pháp/cơ chế/chuyển hóa trong file <em>Hóa Hữu Cơ 1</em> bị mất ảnh công thức cấu tạo nên đã được tách ra ngoài để không làm gián đoạn quá trình luyện thi CBT.
+        </p>
+      </div>
+
+      <!-- Instant Search -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="lookup-input" type="search" placeholder="Nhập từ khóa cần tra nhanh (vd: Raoult, thẩm thấu, lai hóa, Hückel, đương lượng...)"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <span id="lookup-count" class="self-center text-xs font-semibold text-slate-500 shrink-0">194 kết quả</span>
+        </div>
+        <div id="lookup-results" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Modal (no confirm/alert) -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-5 shadow-xl">
+      <h3 id="modal-title" class="font-extrabold text-lg">Xác nhận</h3>
+      <p id="modal-msg" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Hủy</button>
+        <button type="button" id="modal-ok" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="app-toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    const QUESTION_BANK = [{"id": "VC1", "seq": 1, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Đệm acid là đệm:", "opts": ["Acid mạnh và muối của nó", "Hỗn hợp các muối acid yếu", "Acid yếu và muối của nó", "Base yếu và muối của nó"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC2", "seq": 2, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔH là gì?", "opts": ["Biến thiên entropy của hệ", "Biến thiên entanpy của hệ", "Biến thiên thế đẳng áp - đẳng nhiệt của hệ", "Nhiệt đẳng tích"], "ans": 1, "exp": "ΔH là ký hiệu cho biến thiên entanpy của hệ, đại lượng này đo lường sự thay đổi nhiệt trong một quá trình ở áp suất không đổi.", "errata": ""}, {"id": "VC3", "seq": 3, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Chất xúc tác trong phản ứng thuận nghịch:", "opts": ["Không làm chuyển dịch cân bằng", "Chuyển dịch cân bằng theo chiều thuận", "Chuyển dịch cân bằng theo chiều nghịch", "Tăng tốc độ phản ứng thuận, giảm tốc độ phản ứng nghịch"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC4", "seq": 4, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Ở cùng nhiệt độ, áp suất hơi bão hòa của dung dịch chất tan không bay hơi là P, của dung môi nguyên chất là Po, khi đó", "opts": ["P > Po", "P < Po", "P = Po", "P ≤ Po"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC5", "seq": 5, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Độ tăng nhiệt độ sôi của dung dịch loãng so với dung môi nguyên chất tỉ lệ với", "opts": ["Áp suất của dung môi", "Nồng độ molan của chất tan trong dung dịch", "Nhiệt độ sôi của dung môi nguyên chất", "Nhiệt độ sôi của chất tan"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC6", "seq": 6, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Đệm base là:", "opts": ["Hỗn hợp các muối acid yếu", "Acid yếu và muối của nó", "Acid mạnh và muối của nó", "Base yếu và muối của nó"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC7", "seq": 7, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hiệu ứng nhiệt của phản ứng được xác định bằng biểu thức:", "opts": ["ΣΔH_p = ΣΔH(CĐ) − ΣΔH_1(SP)", "ΣΔH_pư = ΣΔH_comb(CĐ) − ΣΔH_comb(SP)", "ΣΔH_pr = ΣH_comb(CĐ) − ΣH_comb(SP)", "ΣΔH_p = ΣH(CĐ) − ΣH(SP)"], "ans": 3, "exp": "Đáp án đề gốc chọn D (ΣΔH_p = ΣH(CĐ) − ΣH(SP)). Lưu ý hóa lý chuẩn: ΔH_pư = ΣΔH_f(SP) − ΣΔH_f(CĐ), hoặc nếu tính theo nhiệt đốt cháy thì ΔH_pư = ΣΔH_đc(CĐ) − ΣΔH_đc(SP).", "errata": ""}, {"id": "VC8", "seq": 8, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Tốc độ của một phản ứng hóa học là:", "opts": ["Biến thiên nồng độ của chất tham gia hoặc tạo thành trong một đơn vị thời gian", "Biến thiên nồng độ của chất tham gia tại một thời điểm trong quá trình phản ứng", "Biến thiên nồng độ của chất tạo thành tại một thời điểm trong quá trình phản ứng", "Biến thiên nồng độ của chất tham gia hoặc tạo thành tại một thời điểm trong quá trình phản ứng"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC9", "seq": 9, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Cho phản ứng đơn giản sau: N2O5 → 2NO2 + 1/2O2. Biết phản ứng là bậc 1 đối với N2O5. Phương trình của định luật tác dụng khối lượng là:", "opts": ["V = k. [O2]1/2", "V = k. [N2O5]", "V = k. [N2O5]²", "V = k. [NO2]. [O2]1/2"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC10", "seq": 10, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ cô lập là hệ:", "opts": ["Không trao đổi chất và năng lượng với môi trường ngoài", "Trao đổi chất nhưng không trao đổi năng lượng với môi trường ngoài", "Trao đổi năng lượng nhưng không trao đổi chất với môi trường ngoài", "Trao đổi chất và trao đổi năng lượng với môi trường ngoài"], "ans": 0, "exp": "Hệ cô lập là hệ không có sự trao đổi cả chất và năng lượng với môi trường bên ngoài. ΣΔH =ρ ΣΔH(CĐ) − ΣΔH (SP )1 ΣΔH =pur ΣΔH (CĐ) −comb ΣΔH (SP )comb ΣΔH =pr ΣH (CĐ) −comb ΣH (SP )comb ΣΔH =p ΣH(CĐ) − ΣH(SP )", "errata": ""}, {"id": "VC11", "seq": 11, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Dung dịch đệm là:", "opts": ["Dung dịch tạo bởi một base yếu và acid yếu mà khi thêm một lượng nhỏ acid mạnh hoặc base mạnh thì pH của dung dịch thay đổi không đáng kể", "Dung dịch tạo bởi một acid yếu và base liên hợp với nó mà khi thêm một lượng nhỏ acid mạnh hoặc base mạnh thì pH của dung dịch thay đổi không đáng kể", "Dung dịch tạo bởi một base mạnh và muối của nó mà khi thêm một lượng nhỏ acid yếu hoặc base yếu thì pH của dung dịch thay đổi không đáng kể", "Dung dịch tạo bởi một acid mạnh và muối của nó mà khi thêm một lượng nhỏ acid yếu hoặc base yếu thì pH của dung dịch thay đổi không đáng kể"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC12", "seq": 12, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Dung dịch được sử dụng để bù nước cho bệnh nhân bị mất nước do tiêu chảy là:", "opts": ["Dung dịch NaCl 0,9%", "Dung dịch NaCl đậm đặc", "Dung dịch NaCl 0,09%", "Dung dịch NaCl bão hòa"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC13", "seq": 13, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ kín là hệ :", "opts": ["Không trao đổi chất và năng lượng với môi trường ngoài", "Trao đổi chất nhưng không trao đổi năng lượng với môi trường ngoài", "Trao đổi năng lượng nhưng không trao đổi chất với môi trường ngoài", "Trao đổi chất và trao đổi năng lượng với môi trường ngoài"], "ans": 2, "exp": "Hệ kín trao đổi năng lượng (nhiệt, công) nhưng không trao đổi chất với môi trường ngoài.", "errata": "Đề PDF gốc đánh dấu B (trao đổi chất, không trao đổi năng lượng) — SAI. Chính giải thích trong PDF và web ôn tập đều khẳng định: Hệ kín trao đổi năng lượng nhưng không trao đổi chất (C)."}, {"id": "VC14", "seq": 14, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Tốc độ phản ứng không phụ thuộc vào:", "opts": ["Nhiệt độ", "Nồng độ các chất tham gia phản ưng", "Chất xúc tác", "Người tiến hành phản ứng"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC15", "seq": 15, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Theo thuyết Bronsted về acid - base, phát biểu nào sau đây đúng:", "opts": ["Acid là chất điện ly cho ion H+", "Acid là chất nhận cặp electron", "Acid là chất có khả năng cho proton", "Acid là chất có pH < 7"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC16", "seq": 16, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Nhiệt độ sôi của dung dịch loãng có chất tan không bay hơi là t0s(dd), của dung môi nguyên chất là t0s(dm), hệ thức so sánh giữa hai nhiệt độ này là", "opts": ["t0s(dd) < t0s(dm)", "t0s(dd) = t0s(dm)", "t0s(dd) > t0s(dm)", "Không dự đoán được tùy thuộc vào áp suất khí quyển"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC17", "seq": 17, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Phản ứng bậc 0 là phản ứng có tốc độ:", "opts": ["Không phụ thuộc vào nồng độ chất tạo thành sau phản ứng", "Không đổi trong suốt quá trình phản ứng", "Bằng hằng số tốc độ phản ứng k khi nồng độ các chất tham gia phản ứng bằng đơn vị", "Bằng 0 trong suốt quá trình phản ứng"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC18", "seq": 18, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Công thức tính nồng độ molan của dung dịch là:", "opts": ["Cm = m.100 / M.mdm", "Cm = m.1000 / M.mdm", "Cm = m.100 / M.mdd", "Cm = m.1000 / M"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC19", "seq": 19, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ hở là hệ:", "opts": ["Không trao đổi chất và năng lượng với môi trường ngoài", "Trao đổi chất nhưng không trao đổi năng lượng với môi trường ngoài", "Trao đổi năng lượng nhưng không trao đổi chất với môi trường ngoài", "Trao đổi chất và trao đổi năng lượng với môi trường ngoài"], "ans": 3, "exp": "Hệ hở là hệ có thể trao đổi cả chất và năng lượng với môi trường bên ngoài.", "errata": ""}, {"id": "VC20", "seq": 20, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Theo thuyết Lewis về acid – base, phát biểu nào sau đây đúng?", "opts": ["Acid là chất điện ly cho ion H+", "Acid là chất nhận cặp electron", "Acid là chất có khả năng cho proton", "Acid là chất có pH < 7"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC21", "seq": 21, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Cho phản ứng A + B → AB, với tốc độ phản ứng V = k. [A]. [B]. Bậc của phản ứng là:", "opts": ["3", "1", "4", "2"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC22", "seq": 22, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Biểu thức của định luật pha loãng Ostwald là:", "opts": ["α = √K/C", "α=√C/K", "α =K/C", "α =C/K"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC23", "seq": 23, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Công thức tính nồng độ đương lượng của dung dịch:", "opts": ["CN = m.1000 / E.V", "CN = m / M.V", "CN = mdm / E.V", "CN = m / E.1000"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC24", "seq": 24, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hàm trạng thái có đặc điểm là biến thiên của nó:", "opts": ["Chỉ phụ thuộc vào trạng thái ban đầu", "Chỉ phụ thuộc vào trạng thái cuối", "Chỉ phụ thuộc vào cách thức biểu diễn của quá trình", "Chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối"], "ans": 3, "exp": "Biến thiên của một hàm trạng thái chỉ phụ thuộc vào trạng thái đầu và trạng thái cuối của hệ, không phụ thuộc vào con đường hay cách thức diễn ra quá trình.", "errata": ""}, {"id": "VC25", "seq": 25, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Biểu thức của định luật Van't Hoff về áp suất thẩm thấu cho dung dịch không điện ly:", "opts": ["π = R.C%.T", "π = R.Cm.T", "π = R.C.T", "π = R.CN.T"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC26", "seq": 26, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Dung dịch X ở 25° C có nồng độ 0,1 N và độ điện ly α = 40%. Chất X là:", "opts": ["Chất điện ly mạnh", "Chất điện ly yếu", "Chất không điện ly", "Chất điện ly trung bình"], "ans": 1, "exp": "", "errata": "Đề PDF gốc đánh dấu B (Chất điện ly yếu) với α = 40%. Theo giáo trình Hóa đại cương chuẩn ở VN, α > 30% thường xếp vào chất điện ly mạnh (3–30% trung bình, < 3% yếu). Cần lưu ý quy ước riêng của bộ đề HUBT khi thi."}, {"id": "VC27", "seq": 27, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Chất xúc tác sau khi tham gia phản ứng có", "opts": ["Khối lượng tăng", "Khối lượng giảm", "Khối lượng không thay đổi", "Khối lượng bằng 0"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC28", "seq": 28, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Cho phát biểu đúng nhất :", "opts": ["Biến thiên entropy của phản ứng tạo thành lớn hơn biến thiến entropy của quá trình phân hủy", "Biến thiên entropy của phản ứng tạo thành nhỏ hơn biến thiên entropy của quá trình phân hủy", "Biến thiên entropy của phản ứng tạo thành bằng biến thiên entropy của quá trình phân hủy nhưng ngược dấu", "Mối quan hệ giữa biến thiên entropy của phản ứng tạo thành và biến thiên entropy của quá trình phân hủy không xác định được"], "ans": 2, "exp": "Theo định luật Hess cho entropy, biến thiên entropy của một phản ứng thuận và phản ứng nghịch có cùng độ lớn nhưng ngược dấu.", "errata": ""}, {"id": "VC29", "seq": 29, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Dung dịch NH4OH 0,1 N ở 25°C có độ điện ly α = 1,4%. Dung dịch NH4OH là:", "opts": ["Chất điện ly mạnh", "Chất điện ly yếu", "Chất không điện ly", "Chất điện ly trung bình"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC30", "seq": 30, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Động cơ vĩnh cửu loại I là động cơ:", "opts": ["Làm việc mà không chịu sự mất mát nhiệt nào", "Liên tục sinh công mà không cần tiêu tốn năng lượng", "Có sự mất mát nhiệt trong quá trình hoạt động", "Có ΔH > 0"], "ans": 1, "exp": "Động cơ vĩnh cửu loại I là một khái niệm lý thuyết về một cỗ máy có thể liên tục sinh công mà không cần tiêu tốn năng lượng, điều này vi phạm nguyên lý thứ nhất của nhiệt động lực học.", "errata": ""}, {"id": "VC31", "seq": 31, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Đối với đa số các phản ứng, khi tăng nhiệt độ của phản ứng thì tốc độ phản ứng:", "opts": ["Tăng", "Giảm", "Không đổi", "Có thể tăng hoặc giảm"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC32", "seq": 32, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Biểu thức của định luật Van't Hoff về áp suất thẩm thấu cho dung dịch điện ly:", "opts": ["π = i.R.C%.T", "π = i.R.Cm.T", "π = i.R.C.T", "π = i.R.CN.T"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC33", "seq": 33, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Năng lượng của 1 hệ bao gồm:", "opts": ["Động năng chuyển động có hướng của toàn hệ, thế năng của hệ trong trường lực và nhiệt năng của hệ", "Động năng chuyển động có hướng của toàn hệ, thế năng của hệ trong trường lực và nội năng của hệ", "Động năng chuyển động có hướng của toàn hệ, nội năng của hệ và nhiệt năng", "Thế năng của hệ trong trường lực, nội năng của toàn hệ và nhiệt năng"], "ans": 1, "exp": "Tổng năng lượng của một hệ bao gồm động năng chuyển động có hướng của toàn hệ (năng lượng chuyển động vĩ mô), thế năng của hệ trong trường lực (năng lượng vị trí vĩ mô) và nội năng của hệ (tổng năng lượng của các hạt vi mô bên trong hệ).", "errata": ""}, {"id": "VC34", "seq": 34, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Chuẩn độ dung dịch HCl bằng dung dịch NaOH dùng chỉ thị phenolphtalein, màu của chất chỉ thị thay đổi trong quá trình chuẩn độ như sau:", "opts": ["Từ hồng sang không màu", "Từ không màu sang hồng", "Từ vàng sang xanh", "Từ xanh sang vàng"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC35", "seq": 35, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Biểu thức của định luật Raoult về nhiệt độ sôi", "opts": ["Ts = Ks.Cm", "Ts = Ks.CM", "ΔTs = Ks.Cm", "ΔTs = Ks.CM"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC36", "seq": 36, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Biểu thức của định luật Raoult về nhiệt độ đông đặc", "opts": ["Tđ = Kđ.Cm", "Tđ = Kđ.CM", "ΔTđ = Kđ.Cm", "ΔTđ = Kđ.CM"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC37", "seq": 37, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Biểu thức nguyên lý I của nhiệt động học là:", "opts": ["ΔU = Q_v", "ΔU = Q_p", "ΔU = Q + A", "ΔH = Q_p"], "ans": 2, "exp": "Nguyên lý I nhiệt động học: biến thiên nội năng ΔU bằng tổng nhiệt lượng Q và công A trao đổi với môi trường.", "errata": ""}, {"id": "VC38", "seq": 38, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Cho biết tích số tan của AgI ở 25°C là 10-16", "opts": ["Độ tan của AgI trong nước nguyên chất là 10-4 mol/l", "Độ tan của AgI trong nước nguyên chất là 10-6 mol/l", "Độ tan của AgI trong nước nguyên chất là 10-8 mol/l", "Độ tan của AgI trong nước nguyên chất là 10-5 mol/l"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC39", "seq": 39, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Acid, Base & Điện ly", "q": "Hệ nào sau đây là hệ đệm:", "opts": ["HCl; NaCl", "HF; CH3COOH", "NaOH; CH3COONa", "CH3COOH; CH3COONa"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC40", "seq": 40, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Cho phản ứng sau: C2H4 + H2 → C2H6. Biết ΔH° (kJ/mol) của C2H4 là 52,3 và của C2H6 là -84,63. Kết luận nào sau đây đúng?", "opts": ["Phản ứng thu nhiệt", "Phản ứng tự xảy ra theo chiều thuận", "Phản ứng tỏa nhiệt", "Phản ứng không tự xảy ra theo chiều thuận"], "ans": 2, "exp": "ΔH°_pư = ΔH°_f(C2H6) − [ΔH°_f(C2H4) + ΔH°_f(H2)] = -84,63 − 52,3 = -136,93 kJ/mol < 0 → phản ứng tỏa nhiệt.", "errata": ""}, {"id": "VC41", "seq": 41, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Hiện tượng thẩm thấu là hiện tượng", "opts": ["Các phân tử dung môi khuyếch tán một chiều qua màng bán thấm từ dung môi sang dung dịch", "Các phân tử dung môi khuyếch tán một chiều qua màng bán thấm từ dung dịch sang dung môi", "Các phân tử chất tan khuyếch tán một chiều qua màng bán thấm từ dung môi sang dung dịch", "Các phân tử chất tan khuyếch tán một chiều qua màng bán thấm từ dung dịch sang dung môi"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC42", "seq": 42, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Giá trị biến thiên entropy (ΔS) nhỏ hơn 0 chứng tỏ sau phản ứng hệ:", "opts": ["Hỗn loạn hơn", "Phản ứng theo chiều thuận", "Trật tự hơn", "Đạt trạng thái cân bằng"], "ans": 2, "exp": "Biến thiên entropy (ΔS) đo mức độ hỗn loạn của hệ. Khi ΔS < 0, hệ trở nên trật tự hơn (giảm hỗn loạn).", "errata": ""}, {"id": "VC43", "seq": 43, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Để pha được NaOH 0,1N trong bình định mức 100ml phải cân bao nhiêu gam:", "opts": ["0,3g", "1,6g", "0,8g", "0,4g"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC44", "seq": 44, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Ý nghĩa của hằng số nghiệm sôi Ks trong biểu thức của định luật Raoult:", "opts": ["Hằng số nghiệm sôi là độ tăng nhiệt độ sôi của dung dịch", "Hằng số nghiệm sôi là độ tăng nhiệt độ sôi của dung dịch của 1 mol chất tan trong 1000g dung môi", "Hằng số nghiệm sôi là nhiệt độ sôi của dung dịch", "Hằng số nghiệm sôi là nhiệt độ sôi của dung dịch chứa 1 mol chất tan trong 1000g dung môi"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC45", "seq": 45, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ chỉ có trao đổi năng lượng mà không trao đổi chất với môi trường bên ngoài là hệ :", "opts": ["Hệ đoạn nhiệt", "Hệ cô lập", "Hệ mở", "Hệ kín"], "ans": 3, "exp": "Hệ kín là hệ có thể trao đổi năng lượng (dưới dạng nhiệt hoặc công) nhưng không trao đổi chất với môi trường bên ngoài.", "errata": ""}, {"id": "VC46", "seq": 46, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Áp suất hơi bão hòa là:", "opts": ["Áp suất khí quyển có giá trị là 760 mmHg", "Áp suất tạo ra trên mặt thoáng khi quá trình bay hơi đạt trạng thái cân bằng", "Áp suất tạo ra trên mặt thoáng của chất lỏng khi nồng độ dung dịch là 1M", "Áp suất của chất khí trên mặt thoáng của chất lỏng"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC47", "seq": 47, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Đại lượng nào sau đây là hàm trạng thái có thuộc tính cường độ", "opts": ["Nội năng U", "Nhiệt Q", "Công chống áp suất ngoài A", "Áp suất P"], "ans": 3, "exp": "Thuộc tính cường độ là những đại lượng không phụ thuộc vào lượng chất trong hệ. Áp suất (P) là một thuộc tính cường độ, trong khi nội năng (U), nhiệt (Q) và công (A) là các thuộc tính quảng tính hoặc không phải hàm trạng thái.", "errata": ""}, {"id": "VC49", "seq": 48, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Xét hệ phản ứng: CaCO3(r) = CaO(r) + CO2(k). Phản ứng được thực hiện trong một lò hở, hệ như thế là:", "opts": ["Hệ kín", "Hệ mở", "Hệ cô lập", "Hệ mở, hệ cô lập"], "ans": 1, "exp": "Phản ứng tạo ra khí CO2. Nếu phản ứng được thực hiện trong một lò hở, khí CO2 có thể thoát ra ngoài, tức là có sự trao đổi chất. Đồng thời, nhiệt cũng được trao đổi với môi trường. Do đó, đây là một hệ mở.", "errata": ""}, {"id": "VC50", "seq": 49, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Phát biểu nào sau đây đúng:", "opts": ["Hiện tượng thẩm thấu là hiện tượng các phân tử dung môi khuyếch tán một chiều qua màng bán thấm từ dung dịch có nồng độ cao sang dung dịch có nồng độ thấp", "Hiện tượng thẩm thấu là hiện tượng các phân tử dung môi khuyếch tán một chiều qua màng bán thấm từ dung dịch có nồng độ thấp sang dung dịch có nồng độ cao", "Hiện tượng thẩm thấu là hiện tượng các phân tử chất tan khuyếch tán một chiều qua màng bán thấm từ dung dịch có nồng độ thấp sang dung dịch có nồng độ cao", "Hiện tượng thẩm thấu là hiện tượng các phân tử chất tan khuyếch tán một chiều qua màng bán thấm từ dung dịch có nồng độ cao sang dung dịch có nồng độ thấp"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC51", "seq": 50, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ không trao đổi năng lượng và chất với môi trường bên ngoài là hệ:", "opts": ["Hệ đoạn nhiệt", "Hệ mở", "Hệ kín", "Hệ cô lập"], "ans": 3, "exp": "Hệ cô lập là hệ không có sự trao đổi cả chất và năng lượng với môi trường bên ngoài.", "errata": ""}, {"id": "VC52", "seq": 51, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Thực hiện phản ứng trung hòa: HCl (dd) + NaOH (dd) → NaCl (dd) + H2O (l) trong nhiệt lượng kế (bình kín, cách nhiệt) là hệ:", "opts": ["Hệ mở", "Hệ mở, hệ kín", "Hệ cô lập", "Hệ kín"], "ans": 2, "exp": "Nhiệt lượng kế (bình kín, cách nhiệt) được thiết kế để ngăn chặn sự trao đổi cả chất và năng lượng (nhiệt) với môi trường bên ngoài, do đó nó được coi là một hệ cô lập.", "errata": ""}, {"id": "VC53", "seq": 52, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng gam của CuSO4 trong phản ứng oxy hóa khử: Zn + CuSO4= ZnSO4 + Cu", "opts": ["160g", "80g", "20g", "40g"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC54", "seq": 53, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Để pha được NaOH 0,4N trong bình định mức 100ml phải cần bao nhiêu gam:", "opts": ["1,6g", "0,8g", "0,4g", "3g"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC55", "seq": 54, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Trong điều kiện đẳng áp, phản ứng thu nhiệt là phản ứng có:", "opts": ["ΔH < 0", "Công A < 0", "ΔH > 0", "ΔU < 0"], "ans": 2, "exp": "Phản ứng thu nhiệt hấp thụ nhiệt từ môi trường nên trong điều kiện đẳng áp có ΔH > 0.", "errata": ""}, {"id": "VC56", "seq": 55, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng gam của Zn trong phản ứng oxy hóa khử: Zn + CuSO4 = ZnSO4 + Cu", "opts": ["16,25g", "21,67g", "32,5g", "65g"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC57", "seq": 56, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Phản ứng CaCO3 (r) → CaO (r) + CO2 (k) là phản ứng thu nhiệt mạnh. Xét dấu ΔH°, ΔS°, ΔG° của phản ứng này ở 25°C:", "opts": ["ΔH° < 0, ΔS° > 0, ΔG° > 0", "ΔH° > 0, ΔS° > 0, ΔG° < 0", "ΔH° < 0, ΔS° < 0, ΔG° < 0", "ΔH° > 0, ΔS° > 0, ΔG° > 0"], "ans": 3, "exp": "Phản ứng thu nhiệt mạnh (ΔH° > 0), sinh khí CO2 làm tăng hỗn loạn (ΔS° > 0), và ở 25°C không tự xảy ra nên ΔG° > 0.", "errata": "Đề PDF gốc đánh dấu B (ΔG° < 0) — SAI. Ở 25°C đá vôi (CaCO3) không tự phân hủy (ΔG° ≈ +130 kJ/mol > 0), nên đáp án chuẩn là D (ΔH° > 0, ΔS° > 0, ΔG° > 0)."}, {"id": "VC58", "seq": 57, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng gam của H2SO4 trong phản ứng: NaOH + H2SO4 = NaHSO4 + H2O", "opts": ["32,67g", "98g", "49g", "30g"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC59", "seq": 58, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình đẳng tích:", "opts": ["ΔP = 0", "ΔV = 0", "ΔV > 0", "ΔT = 0"], "ans": 1, "exp": "Quá trình đẳng tích diễn ra ở thể tích không đổi nên ΔV = 0.", "errata": ""}, {"id": "VC60", "seq": 59, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Để pha được NaOH 0,2N trong bình định mức 100ml phải cân bao nhiêu gam", "opts": ["0,3g", "1,6g", "0,4g", "0,8g"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC61", "seq": 60, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Xét phản ứng có ΔH = 200 kJ. Dựa trên thông tin này có thể kết luận phản ứng tại điều kiện đang xét:", "opts": ["Thu nhiệt, xảy ra nhanh, không tự xảy ra được", "Xảy ra nhanh, không tự xảy ra được", "Thu nhiệt", "Thu nhiệt, không tự xảy ra được"], "ans": 2, "exp": "Vì ΔH = +200 kJ > 0 nên phản ứng thu nhiệt. Chỉ biết ΔH không đủ kết luận tốc độ hay tính tự diễn biến (cần ΔG).", "errata": ""}, {"id": "VC62", "seq": 61, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình đẳng áp:", "opts": ["ΔV = 0", "ΔT = 0", "ΔP > 0", "ΔP = 0"], "ans": 3, "exp": "Quá trình đẳng áp diễn ra ở áp suất không đổi nên ΔP = 0.", "errata": ""}, {"id": "VC63", "seq": 62, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Để pha được NaCl 0,1N trong bình định mức 100ml phải cân bao nhiêu gam:", "opts": ["0,58g", "58,5g", "0,585g", "0,8g"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC64", "seq": 63, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình đẳng nhiệt:", "opts": ["ΔT < 0", "ΔT = 0", "ΔT ≥ 0", "ΔT > 0"], "ans": 1, "exp": "Quá trình đẳng nhiệt diễn ra ở nhiệt độ không đổi nên ΔT = 0.", "errata": ""}, {"id": "VC65", "seq": 64, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Cân bao nhiêu ml dung dịch HCl 0,25N để trung hòa hoàn toàn 10ml dung dịch Ba(OH)2 0,2N?", "opts": ["8,1ml", "8ml", "8,2ml", "8,3ml"], "ans": 1, "exp": "", "errata": ""}, {"id": "VC66", "seq": 65, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Hệ có thể trao đổi cả chất và năng lượng là hệ :", "opts": ["Hệ mở", "Hệ đoạn nhiệt", "Hệ kín", "Hệ cô lập"], "ans": 0, "exp": "Hệ mở là hệ có thể trao đổi cả chất và năng lượng với môi trường bên ngoài.", "errata": ""}, {"id": "VC67", "seq": 66, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng của một chất là số phần khối lượng của nó kết hợp thay thế vừa đủ với:", "opts": ["Một phần khối lượng của Hydro", "Tám phần khối lượng của oxy", "Tất cả các đáp án", "Với một đương lượng của một chất bất kỳ"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC68", "seq": 67, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Hai dung tích có nồng độ đương lượng bằng nhau mà tác dụng vừa đủ với nhau thì:", "opts": ["Thể tích của chúng được tùy chọn", "Thể tích của chúng tỷ lệ thuận với nồng độ", "Thể tích của chúng bằng nhau", "Thể tích của chúng tỷ lệ nghịch với nồng độ ΔV = 0 ΔT = 0 ΔP > 0 ΔP = 0 ΔP ΔT < 0 ΔT = 0 ΔT ≥ 0 ΔT > 0 ΔT"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC69", "seq": 68, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔU = U2 − U1 = Q + A là biểu thức toán học của nguyên lí I. Trong đó:", "opts": ["ΔU là biến thiên nội năng; Q là tổng nhiệt; A là công trao đổi với môi trường ngoài", "ΔU là biến thiên thế năng; Q là tổng nhiệt; A là công trao đổi với môi trường ngoài", "Phương án khác", "ΔU là biến thiên nội năng; Q là tổng nhiệt; A là khối lượng của hệ"], "ans": 0, "exp": "ΔU là biến thiên nội năng của hệ, Q là nhiệt lượng và A là công trao đổi với môi trường ngoài.", "errata": ""}, {"id": "VC70", "seq": 69, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔS là:", "opts": ["Thế đẳng nhiệt đẳng áp", "Biến thiên entanpi", "Biến thiên entropi", "Thế đẳng nhiệt, đẳng tích"], "ans": 2, "exp": "ΔS là ký hiệu cho biến thiên entropi, đo mức độ hỗn loạn của hệ.", "errata": ""}, {"id": "VC71", "seq": 70, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "10ml dung dịch NaOH tác dụng vừa đủ với 20ml dung dịch HCl nồng độ 0,3N. Nồng độ đương lượng của dung dịc NaOH là:", "opts": ["0,3N", "0,5N", "0.6N", "0,4N"], "ans": 2, "exp": "", "errata": ""}, {"id": "VC72", "seq": 71, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔG = 0 kết luận:", "opts": ["Quá trình tự xảy ra", "Quá trình đạt cân bằng", "Cả 3 đáp án trên", "Quá trình không tự xảy ra"], "ans": 1, "exp": "Khi biến thiên thế đẳng áp – đẳng nhiệt ΔG = 0, hệ đang ở trạng thái cân bằng.", "errata": ""}, {"id": "VC73", "seq": 72, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Khi nồng độ A và B tác dụng vừa đủ với nhau thì công thức nào viết đúng công thức định luật đương lượng", "opts": ["NA.VA = NB.VB", "mA / EA = mB / EB", "Tất cả các đáp án trên", "mA EA / mB EB"], "ans": 0, "exp": "", "errata": ""}, {"id": "VC74", "seq": 73, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình truyền nhiệt từ vật nóng sang vật lạnh là:", "opts": ["Cả 3 đáp án trên", "Quá trình đạt cân bằng", "Quá trình không tự xảy ra", "Quá trình tự xảy ra"], "ans": 3, "exp": "Nhiệt luôn tự động truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn, đây là một quá trình tự xảy ra.", "errata": ""}, {"id": "VC75", "seq": 74, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng gam của các hợp chất trong phản ứng sau là bao nhiêu: NaOH + HCl = NaCl + H2O", "opts": ["ENaOH = 80g ; EHCl = 36g", "ENaOH = 80g ; EHCl = 36,5g", "ENaOH = 40g; EHCl = 18,25g", "ENaOH = 40g ; EHCl = 36,5g"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC76", "seq": 75, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình tự truyền từ vật lạnh sang vật nóng hơn là:", "opts": ["Cả 3 đáp án trên", "Quá trình không tự xảy ra", "Quá trình đạt cân bằng", "Quá trình tự xảy ra"], "ans": 1, "exp": "Nhiệt không thể tự động truyền từ vật lạnh sang vật nóng hơn; quá trình này là không tự xảy ra và cần có công từ bên ngoài để thực hiện.", "errata": ""}, {"id": "VC77", "seq": 76, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Trong các phản ứng sau đương lượng gam của các hợp chất tham gia phản ứng là bao nhiêu: Fe + CuSO4 = FeSO4 + Cu", "opts": ["EFe = 28g; ECuSO4 = 160g", "EFe = 56g; ECuSO4 = 160g", "EFe = 28g; ECuSO4 = 80g", "EFe = 56; ECuSO4 = 80g"], "ans": 2, "exp": "Phản ứng oxi hóa – khử trao đổi 2e: E(Fe) = 56/2 = 28g; E(CuSO4) = 160/2 = 80g.", "errata": "Đề PDF gốc đánh dấu A (E_CuSO4 = 160g) — SAI. Phản ứng Fe + CuSO4 → FeSO4 + Cu trao đổi 2 electron nên E_Fe = 56/2 = 28g và E_CuSO4 = 160/2 = 80g (đáp án chuẩn là C)."}, {"id": "VC78", "seq": 77, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Trong phản ứng Na2CO3 + 2HCl = 2NaCl + H2O + CO2 thì E(Na2CO3) = M:......", "opts": ["M:3", "M:4", "M:1", "M:2"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC79", "seq": 78, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình di chuyển chất khí từ vùng có áp suất cao đến vùng có áp suất thấp là:", "opts": ["Quá trình tự xảy ra", "Quá trình không tự xảy ra", "Quá trình đạt cân bằng", "Cả 3 đáp án trên"], "ans": 0, "exp": "Chất khí luôn có xu hướng di chuyển từ vùng có áp suất cao đến vùng có áp suất thấp để đạt trạng thái cân bằng, đây là một quá trình tự xảy ra.", "errata": ""}, {"id": "VC80", "seq": 79, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Dung dịch & Đương lượng", "q": "Đương lượng gam của Fe trong phản ứng oxy hóa khử: Fe + CuSO4 = FeSO4 + Cu", "opts": ["56g", "18,67g", "14g", "28g"], "ans": 3, "exp": "", "errata": ""}, {"id": "VC81", "seq": 80, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình di chuyển từ áp suất thấp đến áp suất cao hơn là:", "opts": ["Quá trình không tự xảy ra", "Quá trình đạt cân bằng", "Quá trình tự xảy ra", "Cả 3 đáp án trên"], "ans": 0, "exp": "Chất khí không thể tự động di chuyển từ vùng có áp suất thấp đến vùng có áp suất cao hơn; quá trình này là không tự xảy ra và cần có công từ bên ngoài để thực hiện.", "errata": ""}, {"id": "VC82", "seq": 81, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "Quá trình nước đá thành nước lỏng ở nhiệt độ t°> 0°C là:", "opts": ["Quá trình không tự xảy ra", "Cả 3 đáp án trên", "Quá trình đạt cân bằng", "Quá trình tự xảy ra"], "ans": 3, "exp": "Ở nhiệt độ lớn hơn 0°C, nước đá sẽ tự động tan chảy thành nước lỏng, đây là một quá trình tự xảy ra.", "errata": ""}, {"id": "VC83", "seq": 82, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔG < 0 kết luận:", "opts": ["Quá trình tự xảy ra", "Quá trình không tự xảy ra", "Cả 3 đáp án trên", "Quá trình đạt cân bằng"], "ans": 0, "exp": "Khi ΔG < 0, quá trình tự xảy ra theo chiều thuận ở điều kiện đẳng áp – đẳng nhiệt.", "errata": ""}, {"id": "VC84", "seq": 83, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Nhiệt động học", "q": "ΔG > 0 kết luận:", "opts": ["Quá trình đạt cân bằng", "Cả 3 đáp án trên", "Quá trình tự xảy ra", "Quá trình không tự xảy ra"], "ans": 3, "exp": "Khi ΔG > 0, quá trình không tự xảy ra theo chiều thuận.", "errata": ""}, {"id": "VC85", "seq": 84, "group": "Hóa Đại Cương – Vô Cơ", "topic": "Vô cơ – Động hóa học", "q": "Các yếu tố ảnh hưởng đến tốc độ phản ứng hóa học là:", "opts": ["Nồng độ các chất tham gia phản ứng", "Chất xúc tác đưa vào phản ứng", "Nhiệt độ tiến hành phản ứng", "Tất cả các ý trên"], "ans": 3, "exp": "Tốc độ phản ứng phụ thuộc vào nồng độ chất tham gia, nhiệt độ, chất xúc tác (và diện tích bề mặt tiếp xúc đối với chất rắn).", "errata": ""}, {"id": "HC1", "seq": 85, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết sinh ra do lực hút tĩnh điện giữa các điện tích của những ion mang điện tích ngược dấu là…", "opts": ["Liên kết cộng hóa trị", "Liên kết hydro", "Liên kết cho nhận", "Liên kết ion"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC2", "seq": 86, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Lai hóa sp của nguyên tử carbon thường gặp ở hợp chất có liên kết ..(A). có góc lai hóa là …(B). còn gọi là lai hóa …(C)..", "opts": ["ba, B: 180o , C: lai hóa tứ diện", "đôi, B: 109o 28’, C: lai hóa tam giác", "ba, B: 180o , C: lai hóa đường thẳng", "đôi, B: 120o , C: lai hóa tứ diện"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC3", "seq": 87, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết phổ biến và quan trọng nhất trong các hợp chất hữu cơ là ….", "opts": ["Liên kết cộng hóa trị", "Liên kết cho nhận", "Liên kết hydro", "Liên kết dị cực"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC4", "seq": 88, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết ion thuần túy chỉ hình thành giữa các nguyên tử của các nguyên tố có độ âm điện:", "opts": ["giống nhau", "rất khác nhau", "khác nhau không nhiều", "gần giống nhau"], "ans": 1, "exp": "Liên kết ion hình thành do sự chuyển hẳn electron giữa kim loại điển hình và phi kim điển hình có hiệu độ âm điện rất lớn (rất khác nhau).", "errata": "Đề PDF gốc đánh dấu C (khác nhau không nhiều) — SAI. Liên kết ion thuần túy chỉ hình thành giữa các nguyên tử có độ âm điện rất khác nhau (Δχ ≥ 1,7, đáp án chuẩn B)."}, {"id": "HC5", "seq": 89, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết ion thường có moment lưỡng cực từ", "opts": ["1 -2 đơbai", "2 - 6 đơbai", "3 - 7 đơbai", "8 - 12 đơbai"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC7", "seq": 90, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết cộng hóa trị thường có moment lưỡng cực ≤ ..(A).. đối với liên kết cộng hóa trị tạo thành giữa các nguyên tử giống nhau thì moment lưỡng cực..(B)..", "opts": ["2 đơbai, B: rất khác nhau", "6 đơbai, B: rất lớn", "1,6 đơbai, B: gần như bằng không hoặc bằng không", "2 - 6 đơbai, B: khoảng 4 đơbai"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC8", "seq": 91, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Các hợp chất có liên kết cộng hóa trị thường:", "opts": ["Có độ sôi lớn, dễ tan trong nước, dễ bay hơi", "dễ tan trong nước và phân ly thành ion.", "Ít tan trong nước, nếu tan thì không phân ly hoặc rất ít phân ly thành ion", "Có nhiệt độ nóng chảy rất cao, có khả năng hoạt động hóa học mạnh."], "ans": 2, "exp": "", "errata": ""}, {"id": "HC9", "seq": 92, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Có thể phân biệt liên kết cộng hóa trị và liên kết ion bằng các tiêu chí nào?", "opts": ["độ phân cực của liên kết", "Năng lượng liên kế", "Góc liên kết", "Cả 3 tiêu chí a, b, c"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC10", "seq": 93, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết hydro là liên kết ..(A)..được hình thành bởi lực hút tính điện giữa hydro đã liên kết với nguyên tử có độ âm điện lớn trong một phân tử với một nguyên tử trong phân tử khác có độ âm điện ..(B)..có kích thước …(C)..", "opts": ["mạnh, B: nhỏ, C: bé", "yếu, B: lớn, C: lớn", "mạnh,B: bé, C: lớn", "yếu, B: lớn, C: nhỏ"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC11", "seq": 94, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết hydro làm .(A). nhiệt độ sôi và với dung môi làm ..(B)..khả năng hòa tan của các chất", "opts": ["tăng, B: tăng", "tăng, B: giảm", "giảm, B: giảm", "giảm, B: tăng"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC12", "seq": 95, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Liên kết trong hợp chất sau đây là F3B NH3 hay F3B NH3", "opts": ["Liên kết đồng hóa trị phân cực", "Liên kết cho nhận", "Liên kết hydro", "Liên kết ion"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC13", "seq": 96, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong bảng hệ thống tuần hoàn carbon nằm ở chu kỳ ..(A).. phân nhóm ..(B).. và có cấu hình điện tử là…(C)..", "opts": ["III, B: IV, C: 1s2 2s2 2p6", "II, B: V, C: 1s2 2s2 2p4", "II, B: IV, C: 1s2 2s2 2p2", "III, B: VI, C: 1s2 2s2 2p5"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC14", "seq": 97, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Lai hóa sp3 của nguyên tử carbon có góc lai hóa là …(A). còn gọi là lai hóa …(B)…", "opts": ["120o , B : lai hóa tứ diện", "180o , B : lai hóa tam giác", "109o 28’, B : lai hóa tam giác", "109o 28’, B : lai hóa tứ diện"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC15", "seq": 98, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Các orbital lai hóa sp3 thường xen phủ .(A). và tạo thành liên kết ..(B)...", "opts": ["theo trục AO của nguyên tử khác, B : xich ma (σ)", "theo trục AO của nguyên tử khác, B : đôi", "theo trục AO của nguyên tử khác, B : pi (π)", "bên với orbital p của nguyên tử khác, B: pi (π)"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC16", "seq": 99, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Lai hóa sp2 của nguyên tử carbon thường gặp ở hợp chất có liên kết ..(A). có góc lai hóa là …(B), còn gọi là lai hóa …(C)…", "opts": ["ba, B:120o , C: lai hóa tứ diện", "đôi, B:120o , C: lai hóa tam giác", "đôi, B: 109o 28’, C: lai hóa đường thẳng", "đôi, B: 180o , C: lai hóa tứ diện"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC17", "seq": 100, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Xác định dạng lai hóa của nguyên tử carbon trong hợp chất sau đây: CH3-4CH2-3CH=2CH-1CHO", "opts": ["1C, 3C, 4C lai hóa sp2 các nguyên tử carbon còn lại lai hóa sp3", "1C, 3C, 5C lai hóa sp2 các nguyên tử carbon còn lại lai hóa sp3", "1C, 2C, 3C lai hóa sp2 các nguyên tử carbon còn lại lai hóa sp3", "1C, 2C lai hóa sp2 các nguyên tử carbon còn lại lai hóa sp3"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC18", "seq": 101, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Góc liên kết C-C-H trong hợp chất CH2=CH2 có giá trị là bao nhiêu?", "opts": ["180o", "109o 28’", "120o", "130o"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC19", "seq": 102, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Nguyên tử carbon số 1 và 3 trong hợp chất 3CH3 -2CH=1CH2 có dạng lai hóa gì ?", "opts": ["sp(C-1), sp2 (C-3)", "sp2 (C-1), sp3 (C-3)", "sp(C-1), sp3 (C-3)", "sp2 (C-1), sp2 (C-3)"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC20", "seq": 103, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong các hợp chất sau đây chất nào có liên kết giữa hai nguyên tử carbon kế cận dài nhất ?", "opts": ["HC ≡ CH", "H3C – CH3", "H3C – CH = CH2", "H3C – CH = C = CH2"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC21", "seq": 104, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong các hợp chất sau đây chất nào có liên kết giữa hai nguyên tử carbon kế cận ngắn nhất ?", "opts": ["HC ≡ CH", "H3C – CH3", "H3C – CH = CH2", "H3C – CH = C = CH2"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC22", "seq": 105, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong các hợp chất sau đây chất nào có cấu tạo thẳng hàng? I) HC ≡ CH II) H3C –CH = C = CH2 III) H3C – CH = CH2 IV) H3C –CH = C = CH2 V) BrC ≡ CBr VI) H3C – CH2 = CCl2", "opts": ["I và V", "I và VI", "I, II và IV", "Tất cả các chất"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC23", "seq": 106, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong các hợp chất sau đây chất nào có tất cả các nguyên tử của phân tử cùng nằm trên một mặt phẳng? I) H3C – CH2 – CH3 II) BrHC = CHBr III) H2C = CH2", "opts": ["I và III", "II và III", "I và II", "Tất cả các chất"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC24", "seq": 107, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Cho các hợp chất có công thức sau hãy chỉ ra bậc của nguyên tử carbon đánh dấu * (C*) của từng chất: I) H3C – *C(CH3 )3 II) H3C – *CH(CH3 )2 III) H3C – *CH2 – CH3", "opts": ["bậc 4 (I), bậc 3 (II), bậc 2 (III)", "bậc 1 (I), bậc 4 (II), bậc 3 (III)", "bậc 2 (I), bậc 3 (II), bậc 3 (III)", "bậc 2 (I), bậc 4 (II), bậc 3 (III)"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC25", "seq": 108, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Cấu trúc thực trong không gian của chuỗi carbon gắn liền với những yếu tố nào sau đây: 1. Khả năng quay của các nhóm thế xung quanh liên kết đơn. 2. Hình dạng đặc trưng của các orbital 3. Tính bền vững của cấu dạng. 4. Tính định hướng đặc trưng của các orbital", "opts": ["Yếu tố 1 và 4", "Yếu tố 1, 2 và 4", "Yếu tố 2 và 3", "Cả 4 yếu tố trên"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC26", "seq": 109, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "I) H3C – CH2 – CH(CH3 )- IV) (H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C – Trong các gốc trên gốc nào là gốc isobutyl?", "opts": ["1", "3", "2", "4"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC27", "seq": 110, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "I) H3C – CH2 – CH(CH3 )- IV) (H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C – Trong các gốc trên gốc nào là gốc sec-butyl?", "opts": ["1", "2", "3", "4"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC28", "seq": 111, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "I) H3C – CH2 – CH(CH3 )- IV) (H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C – Trong các gốc trên gốc nào là gốc tert- amyl:", "opts": ["1", "2", "3", "4"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC29", "seq": 112, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "I) H3C – CH2 – CH(CH3 )- IV) (H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C – Trong các gốc trên gốc nào là gốc isopropyl?", "opts": ["1", "3", "4", "5"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC30", "seq": 113, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "Trong các gốc trên gốc nào là gốc tert-butyl? I) H3C – CH2 – CH(CH3 )- IV) H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C –", "opts": ["1", "2", "6", "4"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC31", "seq": 114, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Liên kết, Lai hóa & Gốc HC", "q": "I) H3C – CH2 – CH(CH3 )- IV) H3C)2 CH – CH2 – II) H3C – CH2 – C(CH3 )2 - V) (H3C)2 CH – III) H3C – CH2 – CH2 – CH2 - VI) (H3C)3 C – Trong các gốc trên gốc nào là gốc n- butyl:", "opts": ["1", "3", "4", "5"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC32", "seq": 115, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Tiểu phân nào sau đây là acid Lewis?", "opts": ["HO-", "SnCl2", "(CH3 )2O", "C2H5NH2"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC33", "seq": 116, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Tiểu phân nào sau đây là base Lewis?", "opts": ["AlCl3", "BF3", "-NO2", "-N(CH3 )2"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC34", "seq": 117, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Hiệu ứng liên hợp là:", "opts": ["Sự dịch chuyển của các điện tử π trong các hệ thống liên hợp gây ra sự phân bố lại mật độ điện tử trong phân tử", "Sự dịch chuyển của các điện tử σ dọc theo mạch nối đơn theo cơ chế cảm ứng tĩnh điện.", "Sự dịch chuyển của các điện tử p trong hệ thống liên hợp gây ra sự phân bố lại mật độ điện tử trong phân tử", "a và c"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC35", "seq": 118, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Hiệu ứng cảm ứng là:", "opts": ["Sự dịch chuyển của các điện tử π trong các hệ thống liên hợp gây ra sự phân bố lại mật độ điện tử trong phân tử", "Sự dịch chuyển của các điện tử σ dọc theo mạch nối đơn theo cơ chế cảm ứng tĩnh điện.", "Sự dịch chuyển của các điện tử p trong hệ thống liên hợp gây ra sự phân bố lại mật độ điện tử trong phân tử", "a và c"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC37", "seq": 119, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Theo định nghĩa của Bronsted, acid là những hợp chất:", "opts": ["Có khả năng cho proton", "Có khả năng nhận proton", "Có khả năng cho cặp điện tử tự do", "Có khả năng nhận cặp điện tử tự do"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC38", "seq": 120, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp các nhóm sau theo độ lớn hiệu ứng - M giảm dần? I) -NO2 II) -C≡CH III) -C≡N IV) -N(CH3)3", "opts": ["I > II > IV >III", "II > I > III > IV", "IV > III > I >II", "IV > I > III > II"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC39", "seq": 121, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp các nhóm sau theo độ lớn hiệu ứng - I tăng dần? I) -NO2 II) -CH=CH2 III) -C≡CH IV) –H", "opts": ["IV < I < III < II", "IV < II < III < I", "I < II < III < IV", "III < I < II < IV"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC40", "seq": 122, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Theo định nghĩa của Bronsted, base là những hợp chất:", "opts": ["Có khả năng cho proton", "Có khả năng nhận proton", "Có khả năng cho cặp điện tử tự do", "Có khả năng nhận cặp điện tử tự do"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC41", "seq": 123, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Theo định nghĩa của Lewis, acid là những hợp chất:", "opts": ["Có khả năng cho proton", "Có khả năng nhận proton", "Có khả năng cho cặp điện tử tự do", "Có khả năng nhận cặp điện tử tự do"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC42", "seq": 124, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp các nhóm sau theo độ lớn hiệu ứng + M giảm dần? I) -F II) –I III) –OH IV) -NH2", "opts": ["I > II > IV >III", "IV > III > I > II", "I > IV > II > III", "II > IV > I > III"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC43", "seq": 125, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Theo định nghĩa của Lewis, base là những hợp chất:", "opts": ["Có khả năng cho proton", "Có khả năng nhận proton", "Có khả năng cho cặp điện tử tự do", "Có khả năng nhận cặp điện tử tự do"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC44", "seq": 126, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp lực base của các chất sau đây theo thứ tự giảm dần. 1,CH3 -CH(CH3 )-NH2 2,CH3 -NH-CH3 3,CH3NH2 4,C2H5NH2", "opts": ["I > II > IV >III", "I > IV > II>III", "II > I > IV>III", "II > IV > I>III"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC48", "seq": 127, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Tiểu phân nào sau đây là acid Lewis?", "opts": ["-CN", "CH3SH", "BF3", "C2H5NH2"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC49", "seq": 128, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Trong những nhóm thế sau, nhóm thế nào có hiệu ứng -I I) -CN II) -NO2 III) C6H5O - IV) -CH3", "opts": ["3", "2", "1 và 2", "4"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC50", "seq": 129, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Trong những nhóm thế sau, nhóm thế nào có hiệu ứng -M? I) -CN II) -OCH3 III) –Cl IV) -NH2", "opts": ["1", "2", "3", "4"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC51", "seq": 130, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp các nhóm sau theo độ lớn hiệu ứng - M tăng dần? I) -CHO II) –COCl III) -CONH2 IV) -COOCH3", "opts": ["III < IV < II < I", "II < IV < III < I", "I < II < III < IV", "IV < II < III < I"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC52", "seq": 131, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Trong những nhóm thế sau, nhóm thế nào có hiệu ứng +I? I) -CH(CH3 )2 II) -C2H5 III) –OH IV) -Cl", "opts": ["3", "2", "1 và 2", "4"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC53", "seq": 132, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Trong những nhóm thế sau, nhóm thế nào có cả 2 hiệu ứng –I và +M? I) -CN II) -NO2 III) –OH IV) -NH2", "opts": ["3", "2", "1 và 2", "4", "3 và 4"], "ans": 4, "exp": "", "errata": ""}, {"id": "HC54", "seq": 133, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "đặc điểm của hiệu ứng siêu liên hợp:", "opts": ["Chỉ xuất hiện trong các hợp chất không no, đặc biệt là các hệ liên hợp", "Tắt dần theo mạch C", "Không tắt dần theo mạch C mà được truyền đi trong toàn hệ liên hợp", "Số liên kết C-H ở vị trí α so với liên kết bội càng nhiều thì hiệu ứng siêu liên hợp càng lớn"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC55", "seq": 134, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "đặc điểm của hiệu ứng cảm ứng:", "opts": ["Chỉ xuất hiện trong các hợp chất không no, đặc biệt là các hệ liên hợp", "Tắt dần theo mạch C", "Không tắt dần theo mạch C mà được truyền đi trong toàn hệ liên hợp", "a và b"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC56", "seq": 135, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Sắp xếp các nhóm sau theo độ lớn hiệu ứng +I tăng dần? I) -CH3 III) –H III) -O- IV) -C(CH3 )3", "opts": ["III < IV < II < I", "II < IV < III < I", "II < III < I < IV", "II < I < IV < III"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC57", "seq": 136, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "đặc điểm của hiệu ứng liên hợp:", "opts": ["Chỉ xuất hiện trong các hợp chất không no, có chứa các hệ liên hợp π-π, p-π", "Tắt dần theo mạch C", "Không tắt dần theo mạch C mà được truyền đi trong toàn hệ liên hợp", "a và c"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC58", "seq": 137, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Tiểu phân nào sau đây là base Lewis?", "opts": ["CH3SH", "BF3", "H", "CHO"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC59", "seq": 138, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hiệu ứng điện tử & Acid-Base", "q": "Hiệu ứng siêu liên hợp là:", "opts": ["Sự dịch chuyển của các điện tử π trong các hệ thống liên hợp gây ra sự phân bố lại mật độ điện tử trong phân tử", "Sự dịch chuyển của các điện tử σ dọc theo mạch nối đơn theo cơ chế cảm ứng tĩnh điện.", "Sự liên hợp giữa các điện tử σ của các liên kết C-H ở vị trí α so với liên kết bội với các điện tử π của liên kết bội", "a và c"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC60", "seq": 139, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Đồng phân cấu tạo", "q": "Butan và isobutan là hai đồng phân …(A)..; ethanol và ether methylic là hai đồng phân…(B)..", "opts": ["vị trí, B: nhóm chức", "nhóm chức, B: hỗ biến", "vị trí, B: hỗ biến", "hỗ biến, B: nhóm chức"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC61", "seq": 140, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Đồng phân cấu tạo", "q": "Hợp chất có công thức phân tử C6H14 có tất cả bao nhiêu đồng phân?", "opts": ["2", "3", "5", "6"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC62", "seq": 141, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Đồng phân cấu tạo", "q": "Hợp chất có công thức phân tử C3H6O có tất cả bao nhiêu đồng phân nhóm chức?", "opts": ["2", "5", "3", "4"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC63", "seq": 142, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Đồng phân cấu tạo", "q": "đồng phân cấu tạo bao gồm các loại đồng phân gì?", "opts": ["nhóm chức, vị trí, hỗ biến", "hình học, vị trí, hỗ biến", "nhóm chức, hình học, vị trí", "nhóm chức, vị trí, quang học"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC64", "seq": 143, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Hãy xác định bậc của phản ứng sau: H3CH2C I +OH- ---> H3CH2C-OH + I-", "opts": ["1", "2", "3", "4"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC65", "seq": 144, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Tốc độ của phản ứng sau thay đổi như thế nào nếu tăng nồng độ của C2H5Br lên 5 lần và NaCN lên 3 lần trong điều kiện nhiệt độ và dung môi không thay đổi?", "opts": ["Tốc độ phản ứng tăng lên 5 lần", "Tốc độ phản ứng tăng lên 8 lần", "Tốc độ phản ứng tăng lên 15 lần", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC67", "seq": 145, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Phản ứng sau thuộc loại nào? H3C -CH2 OH -------> H2C =CH2 -H2O", "opts": ["phản ứng xúc tác đồng thể", "phản ứng xúc tác dị thể", "phản ứng không có xúc tác", "đáp án khác"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC68", "seq": 146, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Gốc tự do nào bền nhất trong số các gốc tự do sau đây?", "opts": ["CH3", "C6H5 CH2", "CH3CH2", "(CH3)2CH"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC69", "seq": 147, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Trong các tác nhân sau đây, tác nhân nào chỉ hoạt động như một nucleophil? I) Cl- II) H2O III) CH4 IV) H2C=O", "opts": ["(I) và (II", "(II), (III)", "(I) và (IV)", "(I) , (II) và (IV)"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC70", "seq": 148, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "I) HO II) H2O III) CH3COO- Hãy lựa chọn thứ tự sắp xếp tăng dần tính ái nhân của các hợp phần sau:", "opts": ["I < II < III", "II < III < I", "III < I < II", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC77", "seq": 149, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Tác nhân nào không phải là tác nhân ái điện tử trong các tác nhân sau:", "opts": ["NO2", "AlCl3", "CH3OH", "H2SO4 (SO3 )"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC86", "seq": 150, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Khi tăng độ phân cực của dung môi sẽ làm", "opts": ["tăng tốc độ của phản ứng SN1", "giảm tốc độ của phản ứng SN1", "không thay đổi tốc độ của phản ứng SN1"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC87", "seq": 151, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Cơ chế phản ứng", "q": "Trong các chất sau đây, chất nào có thể là dung môi cho proton?", "opts": ["n-Hexan", "Aceton", "Ethano", "Diethyl ether"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC90", "seq": 152, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Phương pháp thường được sử dụng để tinh chế các chất hữu cơ rắn là", "opts": ["Phương pháp cất phân đoạn", "Phương pháp cất dưới áp suất giảm", "Phương pháp cất kéo hơi nước", "Phương pháp kết tinh lại"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC91", "seq": 153, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Dao động nội phân tử trong phổ hồng ngoại là:", "opts": ["Dao động hóa trị", "Dao động biến dạng", "Cả hai loại dao động", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC92", "seq": 154, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Phổ hồng ngoại thể hiện:", "opts": ["Dao động của các điện tử trong nguyên tử", "Dao động của các nguyên tử trong phân tử", "Dao động của các điện tử trong từ trường", "Cả 3 đáp án a, b, c"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC93", "seq": 155, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Chất nào trong số các chất sau đây có hấp thụ tử ngoại ở bước sóng dài nhất?", "opts": ["CH2=CH2", "CH2=CH-CH=CH2", "CH2=CH-CH=CH-CH=CH2", "CH2=CH-(CH2 )2 -CH=CH2"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC94", "seq": 156, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Phổ điện tử cung cấp những thông tin về:", "opts": ["Sự có mặt của các nhóm chức đặc trưng trong phân tử", "Sự có mặt của liên kết đơn trong phân tử", "Sự có mặt của các liên kết bội, hệ liên hợp, cặp điện tử không phân chia", "Cả 3 đáp án a, b, c"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC96", "seq": 157, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Momen lưỡng cực của phân tử dimethyl ether (H3C-O-CH3 ) là 1,3D, điều này chứng tỏ", "opts": ["Hai nguyên tử C và O không nằm trên một đường thẳng", "Các nguyên tử H và C không nằm trên một đường thẳng", "Các nguyên tử H và O không nằm trên một đường thẳng", "đáp án khác"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC97", "seq": 158, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Một chất hữu cơ có tỷ lệ % thành phần các nguyên tố trong phân tử là 79,19: 5,74 : 15,07 (C: H: O). Hãy xác định công thức nguyên của hợp chất hữu cơ trong các công thức dưới đây:", "opts": ["C6H10O", "C7H6O", "C5H10O2", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC98", "seq": 159, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Hàm lượng nitơ trong hợp chất hữu cơ có thể được xác định bằng phương pháp nào sau đây:", "opts": ["Phương pháp Dumas", "Phương pháp Kjeldahl", "Cả hai phương pháp trên", "đáp án khác"], "ans": 2, "exp": "Cả phương pháp Dumas và phương pháp Kjeldahl đều được dùng để định lượng Nitơ trong hợp chất hữu cơ.", "errata": "Đề PDF gốc chỉ đánh dấu B (Kjeldahl). Thực tế cả phương pháp Dumas (đốt cháy đo thể tích N2) và phương pháp Kjeldahl (vô cơ hóa thành NH4+) đều dùng xác định hàm lượng Nitơ trong hợp chất hữu cơ (C)."}, {"id": "HC99", "seq": 160, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Trong phân tích định tính các nguyên tố của hợp chất hữu cơ, chất nào sau đây thường được dùng để chuyển các nguyên tố halogen, nitơ, lưu huỳnh về dạng ion:", "opts": ["Al", "Ca", "Na", "CuO"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC100", "seq": 161, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Phương pháp thường dùng để xác định độ tinh khiết của hợp chất hữu cơ là:", "opts": ["Sắc ký cột", "Sắc ký lớp mỏng", "Sắc ký giấy", "Sắc ký khí"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC101", "seq": 162, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Tinh chế, Phổ & Phân tích", "q": "Phương pháp thường dùng để tách các chất lỏng không tan trong nước ra khỏi hỗn hợp là:", "opts": ["Phương pháp cất phân đoạn", "Phương pháp cất lôi cuốn theo hơi nước", "Phương pháp cất dưới áp suất giảm", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC103", "seq": 163, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Chọn điều kiện tốt nhất cho phản ứng sau: 2 C2H5 C C CH3", "opts": ["O3 , H3O+", "KMnO4 , H2O", "H2O, HgSO4 ,H2SO4", "Phản ứng không xảy ra"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC104", "seq": 164, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phản ứng của methan với clo (xúc tác ánh sáng) xảy ra theo cơ chế:", "opts": ["Thế ái nhân", "Thế ái điện tử", "Cộng ái nhân", "Cộng ái điện tử", "đáp án khác"], "ans": 4, "exp": "", "errata": ""}, {"id": "HC105", "seq": 165, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Có bao nhiêu đồng phân monocloroalkan có thể tạo thành trong phản ứng của clo với n-hexan với xúc tác ánh sáng?", "opts": ["1", "2", "3", "4"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC107", "seq": 166, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Hợp chất C5H10 có bao nhiêu đồng phân cấu tạo?", "opts": ["2", "4", "6", "8", "đáp án khác"], "ans": 4, "exp": "", "errata": ""}, {"id": "HC108", "seq": 167, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Những hợp chất nào sau đây có đồng phân cis-trans? I) CH3CH=CH2 III) CH3 )2C=C(CH3 )CH2CH3 II) CH3CH2CH=CHCH3 IV) BrCH=CHCl", "opts": ["I và II", "I và III", "II và IV", "III và IV"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC110", "seq": 168, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Chọn đáp án đúng nhất cho chuyển hóa sau: H3C C C CH3", "opts": ["KMnO4 , H2O, to", "O3 , H2O", "a hoặc b", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC111", "seq": 169, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phản ứng dưới có thể được xúc tác bởi chất nào sau đây? CH3CH2CH=CH2 +H2", "opts": ["ni", "pt", "pd", "cả 3"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC114", "seq": 170, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Các alkyn thế một lần (R-C≡CH) có tính acid mạnh hơn alken thế một lần (R-CH=CH2 ) là vì:", "opts": ["Nguyên tử carbon đầu mạch của alkyn có độ âm điện lớn hơn carbon đầu mạch của alken.", "Hai liên kết π của alkyn làm ổn định điện tích âm của anion do hiện tượng cộng hưởng (resonance) tốt hơn.", "Orbital lai hóa sp của carbon đầu mạch trong alkyn có hàm lượng orbital s nhiều hơn orbital lai hóa sp2 của carbon đầu mạch trong alken cho độ âm điện Csp > Csp2", "Các mệnh đề trên không đúng, các alken có tính acid mạnh hơn alkyn."], "ans": 2, "exp": "", "errata": ""}, {"id": "HC117", "seq": 171, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Khi oxy hóa một alken bằng KMnO4 đặc, nóng thu được acid có công thức CH3 (CH2 )2COOH và CO2 . Hãy xác định alken ban đầu trong các chất sau:", "opts": ["CH3CH2CH=CHCH3", "CH2=CH-CH2CH2CH3", "(CH3 )2C=CHCH3", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC118", "seq": 172, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phản ứng trùng hợp alken xảy ra :", "opts": ["Theo cơ chế ion", "Theo cơ chế gốc", "a và b", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC120", "seq": 173, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phân tử 1,3-butadien có mấy nguyên tử carbon ở trạng thái lai hóa sp2 ?", "opts": ["1", "2", "3", "4"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC121", "seq": 174, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Chọn thứ tự phản ứng tốt nhất để điều chế 1-buten từ ethanol:", "opts": ["1. NaC≡CH; 2. H2 / Pd/CaCO3", "1. NaC≡CH; 2. Na, NH3", "1. HBr, to 2. NaC≡CH; 3.H2 / Pd/CaCO3", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC122", "seq": 175, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phân tử 2,3-pentadien là :", "opts": ["Phân tử có cấu trúc nằm trên một mặt phẳng", "Một allen", "Một phân tử có đồng phân kiểu cis-trans", "Một dien liên hợp"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC123", "seq": 176, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Hợp chất nào dưới đây có thể tham gia phản ứng Diels-Alder với các dienophil", "opts": ["CH2=CH-CH2 -CH=CH2", "CH3-CH=CH-CH=CH-CH3", "CH3 -CH=C=CH-CH3", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC125", "seq": 177, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Trong phản ứng trùng hợp 1,3-butadien, có thể thu được mấy loại sản phẩm?", "opts": ["1", "2", "4", "3"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC126", "seq": 178, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Chất nào dưới đây là sản phẩm ưu tiên của phản ứng 1,3-butadien với HBr có mặt peroxyd?", "opts": ["CH2=CH-CHBr-CH3", "CH3 -CH=CH-CH2Br", "H2C=CH-CH2 -CH2Br", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC128", "seq": 179, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Hợp chất có công thức C6H10 có bao nhiêu đồng phân là alkyn?", "opts": ["4", "5", "6", "7"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC131", "seq": 180, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Cấu dạng của n- butan theo trục C2-C3 ứng với mức năng lượng thấp nhất khi:", "opts": ["Hai nhóm methyl ở vị trí che khuất toàn phần với nhau", "Hai nhóm methyl ở vị trí đối so với nhau", "Hai nhóm methyl ở vị trí lệch với nhau", "đáp án khác"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC132", "seq": 181, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Sắp xếp các alkan sau theo thứ tự giảm dần của nhiệt độ sôi: I) CH3CH2CH2CH(CH3 )2 II) CH3 (CH2 )4CH3 III) (CH3 )2CHCH(CH3 )2", "opts": ["I> II> III", "II>I>III", "III >II>I", "II>III>I"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC133", "seq": 182, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Sắp xếp theo thứ tự tăng dần khả năng phản ứng với alkan của các chất sau I) Cl2 II) I2 III) Br2 IV) F2", "opts": ["I<II<III<IV", "II<I<III<IV", "IV<I<II<I", "II<III<I<IV"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC134", "seq": 183, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Sản phẩm của phản ứng sau là chất nào dưới đây: H3C CH2 CH3 +HNO3", "opts": ["CH3CH2CH2NO2", "CH3CH(NO2)CH3", "CH3CH2NO2", "CH3NO2", "Hỗn hợp các sản phẩm"], "ans": 4, "exp": "Nitro hóa propan bằng HNO3 ở nhiệt độ cao tạo hỗn hợp gồm 1-nitropropan, 2-nitropropan, nitroetan và nitrometan.", "errata": "Đề PDF gốc đánh dấu A (CH3CH2CH2NO2), nhưng chính phần 'Hướng dẫn giải chi tiết' của PDF ghi 'Hỗn hợp các sản phẩm' (E). Nitro hóa propan ở nhiệt độ cao cắt mạch C–C tạo hỗn hợp 1-nitropropan, 2-nitropropan, nitroetan và nitrometan."}, {"id": "HC136", "seq": 184, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Có bao nhiêu đồng phân cấu tạo có thể đối với C5H12?", "opts": ["2", "3", "4", "5"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC137", "seq": 185, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Hydrocarbon (Alkan, Alken, Alkyn)", "q": "Phản ứng của hydrohalogenid (HX) với alken theo qui tắc Markovnikov xảy ra theo cơ chế nào?", "opts": ["Thế ái nhân", "Thế ái điện tử", "Cộng ái nhân", "Cộng ái điện tử"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC145", "seq": 186, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Lựa chọn phương pháp tốt nhất để điều chế (CH3 )3C-O-CH3", "opts": ["(CH3 )3C-OH + CH3OH", "(CH3 )3C-Br + CH3ONa", "(CH3 )3C-ONa + CH3OH", "(CH3 )3C-ONa + CH3Br"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC146", "seq": 187, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Hãy lựa chọn thứ tự sắp xếp tăng dần khả năng tham gia phản ứng thế ái nhân của các alkyl halogenid sau đây: C2H5Cl (I) C2H5Br (II) C2H5F (III) C2H5I (IV)", "opts": ["I > V >II>III", "III>I>II>IV", "IV > II > I >III", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC150", "seq": 188, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Lựa chọn phương pháp tốt nhất để điều chế cơ natri", "opts": ["2CH3Br + Na", "(CH3 )2Hg + Na", "CH3MgBr + NaCl", "C2H5Na + CH3Br"], "ans": 1, "exp": "", "errata": ""}, {"id": "HC152", "seq": 189, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Trong các phản ứng sau đây. Phản ứng nào điều chế được hợp chất cơ kim tương ứng?", "opts": ["2C2H5Br + Na", "BrCH2 –CH2 -CH2Br + Zn", "CH3-CHBr-CH2Br + Mg", "(CH3 )2C=CH2 + Al + 3/2 H2"], "ans": 3, "exp": "", "errata": ""}, {"id": "HC153", "seq": 190, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Trong các hợp chất cơ kim dưới đây, hợp chất nào có khả năng phản ứng mạnh nhất?", "opts": ["(CH3 )2Hg", "CH3CH2Na", "CH2=CHK", "C6H5Li"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC156", "seq": 191, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Sắp xếp độ phân cực của liên kết giữa Carbon và kim loại ở các hợp chất sau đây theo thứ tự tăng dần. CH3CH2CH2Na (I) (CH3 )2Mg (II) (CH3 )2Zn (III) CH3CH2Li (IV)", "opts": ["IV< III < II< I", "II <III< IV< I", "III<II <IV < I", "đáp án khác"], "ans": 2, "exp": "", "errata": ""}, {"id": "HC171", "seq": 192, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Phản ứng nào sau đây không sử dụng để tổng hợp 1-phenyl-2-methyl-2- butanol?", "opts": ["C6H5MgCl + C2H5COC2H5", "C6H5CH2COCH3 + C2H5MgBr", "C6H5CH2MgCl + CH3COC2H5", "C6H5CH2COCH2CH3 + CH3MgBr"], "ans": 0, "exp": "", "errata": ""}, {"id": "HC173", "seq": 193, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Khi trên vòng naphtalen có 1 nhóm thế bất hoạt nhân thơm thì nhóm thế này định hướng vị trí của nhóm thế tiếp theo trong phản ứng thế ái điện tử vào vị trí nào?", "opts": ["Vị trí meta so với nhóm thế trước trên cùng vòng thơm.", "Vị trí số 6 hoặc 7 trên vòng chưa thế", "Vị trí ortho so với nhóm thế trước trên cùng vòng thơm", "Vị trí số 5 hoặc 8 trên vòng chưa thế."], "ans": 3, "exp": "", "errata": ""}, {"id": "HC175", "seq": 194, "group": "Hóa Hữu Cơ 1", "topic": "Hữu cơ – Dẫn xuất Halogen, Cơ kim & Thơm", "q": "Chọn câu đúng trong các mệnh đề sau: Các điều kiện cấu trúc cơ bản để xuất hiện tính thơm của các hợp chất hữu cơ theo qui tắc Hückel là:", "opts": ["Có cấu trúc vòng, có hệ liên hợp π-π", "Có một hay nhiều nhân benzen", "Có cấu trúc vòng phẳng, có hệ liên hợp kín và tổng số điện tử π là 4n", "Có cấu trúc vòng phẳng, có hệ liên hợp kín và tổng số điện tử π là 4n+2"], "ans": 3, "exp": "", "errata": ""}];
+
+    const STORAGE_PREFIX = 'hoa_hubt_pro_v1_';
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    // Safe localStorage wrappers
+    function lsGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function lsSet(key, val) {
+      try { localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    // Persistent State
+    const state = {
+      tab: 'plan',
+      theme: lsGet('theme', 'light'),
+      mastered: new Set(lsGet('mastered', [])),
+      wrongIds: new Set(lsGet('wrongIds', [])),
+      errataRead: lsGet('errataRead', false),
+      examHistory: lsGet('examHistory', []),
+      // Memorize state
+      memView: 'list',
+      memCardIdx: 0,
+      memFiltered: [],
+      // Practice state
+      pracList: [],
+      pracIdx: 0,
+      pracAnswers: {}, // seq -> { chosenOrigIdx, isCorrect }
+      pracShuffled: {}, // seq -> [{ text, origIdx }]
+      // Exam state
+      exam: lsGet('activeExam', null),
+      examTimerId: null,
+      lastExamResult: null,
+      revFilter: 'ALL'
+    };
+
+    const ALL_TOPICS = [...new Set(QUESTION_BANK.map(q => q.topic))];
+
+    // Utilities
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('app-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    let modalCallback = null;
+    function showModal(title, msg, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      modalCallback = onConfirm;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    function saveProgress() {
+      lsSet('mastered', [...state.mastered]);
+      lsSet('wrongIds', [...state.wrongIds]);
+      lsSet('errataRead', state.errataRead);
+      lsSet('examHistory', state.examHistory);
+    }
+
+    // Theme
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('btn-theme');
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        btn.textContent = '☀️ Sáng';
+      } else {
+        root.classList.remove('dark');
+        btn.textContent = '🌙 Tối';
+      }
+      lsSet('theme', state.theme);
+    }
+
+    // Tabs
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== 'panel-' + tabName);
+      });
+      if (tabName === 'plan') renderDashboard();
+      if (tabName === 'memorize') renderMemorize();
+      if (tabName === 'practice') {
+        if (!state.pracList.length) initPractice();
+        else renderPractice();
+      }
+      if (tabName === 'exam') renderExamTab();
+      if (tabName === 'lookup') {
+        state.errataRead = true;
+        saveProgress();
+        renderLookup();
+      }
+    }
+
+    // ================= TAB 1: DASHBOARD =================
+    function renderDashboard() {
+      const total = QUESTION_BANK.length;
+      const masteredCount = state.mastered.size;
+      const wrongCount = state.wrongIds.size;
+      const bestExam = state.examHistory.length
+        ? Math.max(...state.examHistory.map(e => e.score))
+        : null;
+
+      // Readiness formula: 50% mastered + 10% errata + 40% best exam (or practice progress)
+      const masteryPart = (masteredCount / total) * 50;
+      const errataPart = state.errataRead ? 10 : 0;
+      const examPart = bestExam !== null ? (bestExam / 10) * 40 : Math.min(20, (masteredCount / total) * 20);
+      const readiness = Math.min(100, Math.round(masteryPart + errataPart + examPart));
+
+      document.getElementById('readiness-pct').textContent = readiness + '%';
+      document.getElementById('readiness-bar').style.width = readiness + '%';
+      document.getElementById('stat-mastered').textContent = `${masteredCount} / ${total}`;
+      document.getElementById('stat-wrong').textContent = `${wrongCount} câu`;
+      document.getElementById('stat-best-exam').textContent = bestExam !== null ? `${bestExam.toFixed(1)} / 10` : 'Chưa thi';
+
+      // Step badges
+      document.getElementById('step-badge-1').textContent = state.errataRead ? '✓ Đã xem' : 'Cần xem';
+      document.getElementById('step-badge-2').textContent = Math.round((masteredCount / total) * 100) + '%';
+      document.getElementById('step-badge-3').textContent = wrongCount > 0 ? `${wrongCount} câu sai` : 'Sẵn sàng';
+      document.getElementById('step-badge-4').textContent = bestExam !== null ? `Cao nhất ${bestExam.toFixed(1)}` : 'Chưa thi';
+
+      // Topic grid
+      const grid = document.getElementById('topic-grid');
+      grid.innerHTML = ALL_TOPICS.map(topic => {
+        const items = QUESTION_BANK.filter(q => q.topic === topic);
+        const done = items.filter(q => state.mastered.has(q.id)).length;
+        const wrong = items.filter(q => state.wrongIds.has(q.id)).length;
+        const pct = Math.round((done / items.length) * 100);
+        const isHC = topic.startsWith('Hữu cơ');
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isHC ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'}">
+                  ${isHC ? 'Hữu cơ' : 'Vô cơ – ĐC'}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${done}/${items.length} thuộc${wrong ? ` · <span class="text-rose-600">${wrong} sai</span>` : ''}</span>
+              </div>
+              <h4 class="font-bold text-sm mt-1.5">${escapeHtml(topic)}</h4>
+              <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2">
+                <div class="h-full ${isHC ? 'bg-violet-500' : 'bg-blue-500'}" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-action="topic-mem" data-topic="${escapeHtml(topic)}"
+                class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition">
+                🧠 Ghi nhớ
+              </button>
+              <button type="button" data-action="topic-prac" data-topic="${escapeHtml(topic)}"
+                class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition">
+                ✍️ Luyện tập
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= TAB 2: MEMORIZE MODE =================
+    function populateTopicSelects() {
+      const memTopic = document.getElementById('mem-topic');
+      const pracFilter = document.getElementById('prac-filter');
+      ALL_TOPICS.forEach(t => {
+        const cnt = QUESTION_BANK.filter(q => q.topic === t).length;
+        const opt1 = document.createElement('option');
+        opt1.value = t;
+        opt1.textContent = `${t} (${cnt})`;
+        memTopic.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = 'TOPIC:' + t;
+        opt2.textContent = `Chuyên đề: ${t} (${cnt})`;
+        pracFilter.appendChild(opt2);
+      });
+    }
+
+    function getMemorizeFiltered() {
+      const grp = document.getElementById('mem-group').value;
+      const top = document.getElementById('mem-topic').value;
+      const st = document.getElementById('mem-status').value;
+      return QUESTION_BANK.filter(q => {
+        if (grp !== 'ALL' && q.group !== grp) return false;
+        if (top !== 'ALL' && q.topic !== top) return false;
+        if (st === 'MASTERED' && !state.mastered.has(q.id)) return false;
+        if (st === 'UNMASTERED' && state.mastered.has(q.id)) return false;
+        return true;
+      });
+    }
+
+    function renderMemorize() {
+      state.memFiltered = getMemorizeFiltered();
+      const list = state.memFiltered;
+      document.getElementById('mem-count-label').textContent = `Đang hiển thị ${list.length} câu (${list.filter(q => state.mastered.has(q.id)).length} câu đã thuộc)`;
+
+      const listEl = document.getElementById('mem-list-container');
+      const cardEl = document.getElementById('mem-card-container');
+      const hideWrong = document.getElementById('mem-hide-wrong-opts').checked;
+
+      if (state.memView === 'list') {
+        listEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        if (!list.length) {
+          listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">Không có câu hỏi nào khớp bộ lọc.</div>`;
+          return;
+        }
+        listEl.innerHTML = list.map((q, idx) => {
+          const isM = state.mastered.has(q.id);
+          const optsHtml = q.opts.map((o, oi) => {
+            const isAns = oi === q.ans;
+            if (hideWrong && !isAns) return '';
+            return `
+              <div class="px-3.5 py-2 rounded-xl text-xs sm:text-sm border ${
+                isAns
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 font-semibold'
+                  : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+              }">
+                <span class="font-bold mr-1.5">${LETTERS[oi]}.</span> ${escapeHtml(o)} ${isAns ? '<span class="ml-1.5 text-emerald-600 dark:text-emerald-400 font-bold">✓ Đáp án đúng</span>' : ''}
+              </div>
+            `;
+          }).join('');
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border ${isM ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="font-bold text-blue-600 dark:text-blue-400">Câu ${idx + 1}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px] text-slate-500">${q.id}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(q.topic)}</span>
+                </div>
+                <button type="button" data-action="toggle-master" data-id="${q.id}"
+                  class="px-3 py-1 rounded-lg text-xs font-semibold transition ${
+                    isM
+                      ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                      : 'border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-500'
+                  }">
+                  ${isM ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+                </button>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base leading-relaxed mb-3">${escapeHtml(q.q)}</h3>
+              <div class="space-y-1.5">${optsHtml}</div>
+              ${q.exp ? `<div class="mt-3 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/60 dark:border-blue-900 text-xs text-blue-900 dark:text-blue-200"><strong>💡 Giải thích:</strong> ${escapeHtml(q.exp)}</div>` : ''}
+              ${q.errata ? `<div class="mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200"><strong>⚠️ Bẫy đề gốc:</strong> ${escapeHtml(q.errata)}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+      } else {
+        listEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+        if (!list.length) {
+          document.getElementById('mem-card-q').textContent = 'Không có câu hỏi nào khớp bộ lọc.';
+          document.getElementById('mem-card-opts').innerHTML = '';
+          document.getElementById('mem-card-exp').classList.add('hidden');
+          return;
+        }
+        if (state.memCardIdx >= list.length) state.memCardIdx = 0;
+        if (state.memCardIdx < 0) state.memCardIdx = list.length - 1;
+        const q = list[state.memCardIdx];
+        const isM = state.mastered.has(q.id);
+        document.getElementById('mem-card-meta').textContent = `Câu ${state.memCardIdx + 1} / ${list.length} (${q.id})`;
+        document.getElementById('mem-card-topic').textContent = q.topic;
+        document.getElementById('mem-card-q').textContent = q.q;
+        document.getElementById('mem-card-opts').innerHTML = q.opts.map((o, oi) => {
+          const isAns = oi === q.ans;
+          if (hideWrong && !isAns) return '';
+          return `
+            <div class="px-4 py-3 rounded-xl text-sm border ${
+              isAns
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 font-bold'
+                : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+            }">
+              <span class="font-bold mr-2">${LETTERS[oi]}.</span> ${escapeHtml(o)} ${isAns ? ' ✓' : ''}
+            </div>
+          `;
+        }).join('');
+        const expBox = document.getElementById('mem-card-exp');
+        if (q.exp || q.errata) {
+          expBox.innerHTML = (q.exp ? `<div><strong>💡 Giải thích:</strong> ${escapeHtml(q.exp)}</div>` : '') +
+            (q.errata ? `<div class="mt-1.5 text-amber-800 dark:text-amber-300"><strong>⚠️ Bẫy đề gốc:</strong> ${escapeHtml(q.errata)}</div>` : '');
+          expBox.classList.remove('hidden');
+        } else {
+          expBox.classList.add('hidden');
+        }
+        const mBtn = document.getElementById('mem-card-master');
+        mBtn.textContent = isM ? '✓ Đã thuộc (Bấm để bỏ)' : '✓ Đánh dấu đã thuộc';
+        mBtn.className = isM
+          ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 transition'
+          : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition';
+      }
+    }
+
+    // ================= TAB 3: PRACTICE MODE =================
+    function initPractice() {
+      const f = document.getElementById('prac-filter').value;
+      let pool = [];
+      if (f === 'ALL') pool = QUESTION_BANK.slice();
+      else if (f === 'WRONG') pool = QUESTION_BANK.filter(q => state.wrongIds.has(q.id));
+      else if (f === 'UNMASTERED') pool = QUESTION_BANK.filter(q => !state.mastered.has(q.id));
+      else if (f.startsWith('GROUP:')) {
+        const g = f.slice(6);
+        pool = QUESTION_BANK.filter(q => q.group === g);
+      } else if (f.startsWith('TOPIC:')) {
+        const t = f.slice(6);
+        pool = QUESTION_BANK.filter(q => q.topic === t);
+      }
+      state.pracList = shuffle(pool);
+      state.pracIdx = 0;
+      state.pracAnswers = {};
+      state.pracShuffled = {};
+      state.pracList.forEach(q => {
+        state.pracShuffled[q.id] = shuffle(q.opts.map((text, origIdx) => ({ text, origIdx })));
+      });
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const emptyEl = document.getElementById('prac-empty');
+      const cardEl = document.getElementById('prac-card');
+      const answeredVals = Object.values(state.pracAnswers);
+      document.getElementById('prac-right').textContent = answeredVals.filter(a => a.isCorrect).length;
+      document.getElementById('prac-wrong').textContent = answeredVals.filter(a => !a.isCorrect).length;
+      document.getElementById('prac-progress').textContent = `${answeredVals.length}/${state.pracList.length}`;
+
+      if (!state.pracList.length) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const q = state.pracList[state.pracIdx];
+      const shuf = state.pracShuffled[q.id];
+      const ansState = state.pracAnswers[q.id];
+
+      document.getElementById('prac-q-idx').textContent = `Câu ${state.pracIdx + 1} / ${state.pracList.length}`;
+      document.getElementById('prac-q-id').textContent = q.id;
+      document.getElementById('prac-q-topic').textContent = q.topic;
+      document.getElementById('prac-q-text').textContent = q.q;
+
+      const optsEl = document.getElementById('prac-opts');
+      optsEl.innerHTML = shuf.map((opt, idx) => {
+        let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-400 cursor-pointer';
+        let badge = '';
+        if (ansState) {
+          const isRightOpt = opt.origIdx === q.ans;
+          const isChosen = opt.origIdx === ansState.chosenOrigIdx;
+          if (isRightOpt) {
+            cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+            badge = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-xs shrink-0">✓ Đúng</span>';
+          } else if (isChosen) {
+            cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 font-semibold';
+            badge = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-xs shrink-0">✗ Bạn chọn</span>';
+          } else {
+            cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+          }
+        }
+        return `
+          <button type="button" data-action="prac-pick" data-orig="${opt.origIdx}" ${ansState ? 'disabled' : ''}
+            class="option-card w-full text-left px-4 py-3 rounded-xl border text-sm flex items-start gap-2.5 ${cls}">
+            <span class="w-6 h-6 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold text-xs shrink-0">${LETTERS[idx]}</span>
+            <span class="flex-1">${escapeHtml(opt.text)}</span>
+            ${badge}
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('prac-feedback');
+      if (ansState) {
+        fb.classList.remove('hidden');
+        fb.className = `mt-4 p-4 rounded-xl border text-sm space-y-1.5 ${
+          ansState.isCorrect
+            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+        }`;
+        const correctTxt = q.opts[q.ans];
+        fb.innerHTML = `
+          <div class="font-bold">${ansState.isCorrect ? '✅ Chính xác!' : '❌ Chưa đúng!'}</div>
+          ${!ansState.isCorrect ? `<div>Đáp án đúng: <strong>${escapeHtml(correctTxt)}</strong></div>` : ''}
+          ${q.exp ? `<div class="text-xs opacity-90"><strong>💡 Giải thích:</strong> ${escapeHtml(q.exp)}</div>` : ''}
+          ${q.errata ? `<div class="text-xs text-amber-800 dark:text-amber-300"><strong>⚠️ Bẫy đề gốc:</strong> ${escapeHtml(q.errata)}</div>` : ''}
+        `;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      const mBtn = document.getElementById('prac-toggle-master');
+      const isM = state.mastered.has(q.id);
+      mBtn.textContent = isM ? '✓ Đã thuộc' : '✓ Đánh dấu đã thuộc';
+    }
+
+    function pickPracticeOption(origIdx) {
+      const q = state.pracList[state.pracIdx];
+      if (!q || state.pracAnswers[q.id]) return;
+      const isCorrect = origIdx === q.ans;
+      state.pracAnswers[q.id] = { chosenOrigIdx: origIdx, isCorrect };
+      if (isCorrect) {
+        state.wrongIds.delete(q.id);
+      } else {
+        state.wrongIds.add(q.id);
+      }
+      saveProgress();
+      renderPractice();
+    }
+
+    // ================= TAB 4: REAL EXAM MODE =================
+    function renderExamTab() {
+      const setupEl = document.getElementById('exam-setup');
+      const activeEl = document.getElementById('exam-active');
+      const resultEl = document.getElementById('exam-result');
+
+      if (state.exam && state.exam.active) {
+        setupEl.classList.add('hidden');
+        resultEl.classList.add('hidden');
+        activeEl.classList.remove('hidden');
+        startExamTimer();
+        renderExamQuestion();
+        return;
+      }
+
+      if (state.lastExamResult) {
+        setupEl.classList.add('hidden');
+        activeEl.classList.add('hidden');
+        resultEl.classList.remove('hidden');
+        renderExamResult();
+        return;
+      }
+
+      setupEl.classList.remove('hidden');
+      activeEl.classList.add('hidden');
+      resultEl.classList.add('hidden');
+
+      // Resume banner if saved paused exam exists
+      const saved = lsGet('activeExam', null);
+      const banner = document.getElementById('exam-resume-banner');
+      if (saved && saved.items && saved.items.length) {
+        const done = Object.keys(saved.answers || {}).length;
+        document.getElementById('exam-resume-info').textContent = `Đã làm ${done}/${saved.items.length} câu · Còn ${formatTime(saved.remainingSec)}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // History
+      const hWrap = document.getElementById('exam-history-wrap');
+      const hList = document.getElementById('exam-history-list');
+      if (state.examHistory.length) {
+        hWrap.classList.remove('hidden');
+        hList.innerHTML = state.examHistory.slice(0, 6).map(h => `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+            <div>
+              <span class="font-bold">${escapeHtml(h.scope)}</span>
+              <span class="text-slate-500 ml-2">${h.correct}/${h.total} câu · ${h.date}</span>
+            </div>
+            <span class="font-extrabold ${h.score >= 8 ? 'text-emerald-600' : h.score >= 5 ? 'text-blue-600' : 'text-rose-600'}">${h.score.toFixed(1)} đ</span>
+          </div>
+        `).join('');
+      } else {
+        hWrap.classList.add('hidden');
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function startNewExam() {
+      const scope = document.getElementById('exam-scope').value;
+      const pool = scope === 'ALL' ? QUESTION_BANK.slice() : QUESTION_BANK.filter(q => q.group === scope);
+      const count = Math.max(5, Math.min(pool.length, parseInt(document.getElementById('exam-count').value, 10) || 40));
+      const mins = Math.max(1, Math.min(180, parseInt(document.getElementById('exam-minutes').value, 10) || 35));
+
+      const chosen = shuffle(pool).slice(0, count);
+      const items = chosen.map(q => ({
+        id: q.id,
+        optsOrder: shuffle(q.opts.map((_, i) => i))
+      }));
+
+      state.lastExamResult = null;
+      state.exam = {
+        active: true,
+        scope: scope === 'ALL' ? 'Tổng hợp' : scope,
+        items,
+        idx: 0,
+        answers: {}, // id -> origIdx
+        flags: {},   // id -> true
+        totalSec: mins * 60,
+        remainingSec: mins * 60
+      };
+      lsSet('activeExam', state.exam);
+      renderExamTab();
+    }
+
+    function startExamTimer() {
+      clearInterval(state.examTimerId);
+      document.getElementById('exam-timer').textContent = formatTime(state.exam.remainingSec);
+      state.examTimerId = setInterval(() => {
+        if (!state.exam || !state.exam.active) {
+          clearInterval(state.examTimerId);
+          return;
+        }
+        state.exam.remainingSec -= 1;
+        document.getElementById('exam-timer').textContent = formatTime(state.exam.remainingSec);
+        if (state.exam.remainingSec % 5 === 0) lsSet('activeExam', state.exam);
+        if (state.exam.remainingSec <= 0) {
+          clearInterval(state.examTimerId);
+          showToast('⏰ Hết giờ làm bài! Hệ thống tự động nộp bài.');
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function renderExamQuestion() {
+      const ex = state.exam;
+      const item = ex.items[ex.idx];
+      const q = QUESTION_BANK.find(x => x.id === item.id);
+      const answeredCount = Object.keys(ex.answers).length;
+
+      document.getElementById('exam-answered-count').textContent = `Đã làm: ${answeredCount} / ${ex.items.length}`;
+      document.getElementById('exam-q-label').textContent = `Câu ${ex.idx + 1} / ${ex.items.length} · ${q.topic}`;
+      document.getElementById('exam-q-text').textContent = q.q;
+
+      const flagBtn = document.getElementById('exam-flag-btn');
+      const isFlagged = !!ex.flags[q.id];
+      flagBtn.textContent = isFlagged ? '🚩 Đã gắn cờ' : '🚩 Gắn cờ xem lại';
+      flagBtn.className = isFlagged
+        ? 'px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-xs transition'
+        : 'px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold text-xs hover:bg-amber-50 dark:hover:bg-amber-950/40 transition';
+
+      const chosen = ex.answers[q.id];
+      document.getElementById('exam-opts').innerHTML = item.optsOrder.map((origIdx, dispIdx) => {
+        const selected = chosen === origIdx;
+        return `
+          <button type="button" data-action="exam-pick" data-orig="${origIdx}"
+            class="option-card w-full text-left px-4 py-3 rounded-xl border text-sm flex items-start gap-2.5 ${
+              selected
+                ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/50 text-blue-900 dark:text-blue-200 font-semibold ring-1 ring-blue-500'
+                : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 hover:border-blue-400'
+            }">
+            <span class="w-6 h-6 rounded-md ${selected ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'} flex items-center justify-center font-bold text-xs shrink-0">${LETTERS[dispIdx]}</span>
+            <span class="flex-1">${escapeHtml(q.opts[origIdx])}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Navigator grid
+      document.getElementById('exam-nav-grid').innerHTML = ex.items.map((it, i) => {
+        const isCurr = i === ex.idx;
+        const isAns = ex.answers[it.id] !== undefined;
+        const isFl = !!ex.flags[it.id];
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent';
+        if (isFl) cls = 'bg-amber-400 text-slate-950 font-bold border-amber-500';
+        else if (isAns) cls = 'bg-blue-600 text-white font-bold border-blue-600';
+        if (isCurr) cls += ' ring-2 ring-offset-1 ring-indigo-500 dark:ring-offset-slate-900';
+        return `<button type="button" data-action="exam-jump" data-idx="${i}" class="h-9 rounded-lg text-xs border transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function finishExam() {
+      clearInterval(state.examTimerId);
+      const ex = state.exam;
+      if (!ex) return;
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const byTopic = {};
+      const details = [];
+
+      ex.items.forEach((it, idx) => {
+        const q = QUESTION_BANK.find(x => x.id === it.id);
+        const chosen = ex.answers[it.id];
+        const isCorrect = chosen === q.ans;
+        if (!byTopic[q.topic]) byTopic[q.topic] = { total: 0, correct: 0 };
+        byTopic[q.topic].total += 1;
+
+        if (chosen === undefined) {
+          skipped += 1;
+          state.wrongIds.add(q.id);
+        } else if (isCorrect) {
+          correct += 1;
+          byTopic[q.topic].correct += 1;
+          state.wrongIds.delete(q.id);
+        } else {
+          wrong += 1;
+          state.wrongIds.add(q.id);
+        }
+
+        details.push({
+          idx: idx + 1,
+          q,
+          optsOrder: it.optsOrder,
+          chosen,
+          isCorrect,
+          flagged: !!ex.flags[it.id]
+        });
+      });
+
+      const score = (correct / ex.items.length) * 10;
+      const usedSec = ex.totalSec - ex.remainingSec;
+
+      state.examHistory.unshift({
+        scope: ex.scope,
+        correct,
+        total: ex.items.length,
+        score,
+        date: new Date().toLocaleDateString('vi-VN')
+      });
+      state.examHistory = state.examHistory.slice(0, 15);
+      saveProgress();
+
+      state.lastExamResult = {
+        scope: ex.scope,
+        score,
+        correct,
+        wrong,
+        skipped,
+        total: ex.items.length,
+        usedSec,
+        byTopic,
+        details
+      };
+      state.exam = null;
+      lsSet('activeExam', null);
+      state.revFilter = 'ALL';
+      renderExamTab();
+    }
+
+    function renderExamResult() {
+      const r = state.lastExamResult;
+      document.getElementById('res-score').textContent = `${r.score.toFixed(2)} / 10`;
+      document.getElementById('res-summary').textContent = `Đúng ${r.correct}/${r.total} câu · Sai ${r.wrong} · Bỏ trống ${r.skipped} · Thời gian làm bài: ${formatTime(r.usedSec)}`;
+
+      document.getElementById('res-topic-breakdown').innerHTML = Object.entries(r.byTopic).map(([t, v]) => {
+        const pct = Math.round((v.correct / v.total) * 100);
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="truncate pr-2">${escapeHtml(t)}</span>
+              <span class="${pct >= 70 ? 'text-emerald-600' : 'text-rose-600'}">${v.correct}/${v.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mt-1.5">
+              <div class="h-full ${pct >= 70 ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const list = r.details.filter(d => {
+        if (state.revFilter === 'WRONG') return !d.isCorrect;
+        if (state.revFilter === 'FLAGGED') return d.flagged;
+        return true;
+      });
+
+      document.querySelectorAll('.rev-filter').forEach(b => {
+        const active = b.dataset.rev === state.revFilter;
+        b.className = active
+          ? 'rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white'
+          : 'rev-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800';
+      });
+
+      const listEl = document.getElementById('res-review-list');
+      if (!list.length) {
+        listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500">Không có câu nào trong mục lọc này.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list.map(d => {
+        const optsHtml = d.optsOrder.map((origIdx, dispIdx) => {
+          const isAns = origIdx === d.q.ans;
+          const isChosen = origIdx === d.chosen;
+          let cls = 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400';
+          if (isAns) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-900 dark:text-emerald-200 font-semibold';
+          else if (isChosen) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-900 dark:text-rose-200 font-semibold';
+          return `
+            <div class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm ${cls}">
+              <span class="font-bold mr-1.5">${LETTERS[dispIdx]}.</span> ${escapeHtml(d.q.opts[origIdx])}
+              ${isAns ? '<span class="ml-1.5 font-bold text-emerald-600 dark:text-emerald-400">✓ Đáp án đúng</span>' : ''}
+              ${isChosen && !isAns ? '<span class="ml-1.5 font-bold text-rose-600 dark:text-rose-400">✗ Bạn chọn</span>' : ''}
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border ${d.isCorrect ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold ${d.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                Câu ${d.idx} · ${d.isCorrect ? 'Đúng' : d.chosen === undefined ? 'Bỏ trống' : 'Sai'} ${d.flagged ? '· 🚩 Gắn cờ' : ''}
+              </span>
+              <span class="text-slate-500">${escapeHtml(d.q.topic)}</span>
+            </div>
+            <h4 class="font-bold text-sm sm:text-base mb-3">${escapeHtml(d.q.q)}</h4>
+            <div class="space-y-1.5">${optsHtml}</div>
+            ${d.q.exp ? `<div class="mt-3 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 text-xs text-blue-900 dark:text-blue-200"><strong>💡 Giải thích:</strong> ${escapeHtml(d.q.exp)}</div>` : ''}
+            ${d.q.errata ? `<div class="mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-xs text-amber-900 dark:text-amber-200"><strong>⚠️ Bẫy đề gốc:</strong> ${escapeHtml(d.q.errata)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= TAB 5: LOOKUP & ERRATA =================
+    function renderLookup() {
+      const errataItems = QUESTION_BANK.filter(q => q.errata);
+      document.getElementById('errata-list').innerHTML = errataItems.map(q => `
+        <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-700 dark:text-amber-400">${q.id} · ${escapeHtml(q.topic)}</span>
+          </div>
+          <p class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(q.q)}</p>
+          <p class="text-emerald-700 dark:text-emerald-400 font-semibold">Đáp án chuẩn: ${escapeHtml(q.opts[q.ans])}</p>
+          <p class="text-slate-600 dark:text-slate-400">${escapeHtml(q.errata)}</p>
+        </div>
+      `).join('');
+
+      const kw = (document.getElementById('lookup-input').value || '').trim().toLowerCase();
+      const matched = QUESTION_BANK.filter(q => {
+        if (!kw) return true;
+        return q.q.toLowerCase().includes(kw) ||
+          q.opts.some(o => o.toLowerCase().includes(kw)) ||
+          q.topic.toLowerCase().includes(kw) ||
+          q.id.toLowerCase().includes(kw);
+      });
+      document.getElementById('lookup-count').textContent = `${matched.length} kết quả`;
+      document.getElementById('lookup-results').innerHTML = matched.slice(0, 80).map(q => `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-xs sm:text-sm">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+            <span class="font-mono font-bold">${q.id}</span>
+            <span>${escapeHtml(q.topic)}</span>
+          </div>
+          <div class="font-semibold">${escapeHtml(q.q)}</div>
+          <div class="mt-1.5 text-emerald-700 dark:text-emerald-400 font-bold">✓ ${escapeHtml(q.opts[q.ans])}</div>
+          ${q.exp ? `<div class="mt-1 text-xs text-slate-600 dark:text-slate-400">${escapeHtml(q.exp)}</div>` : ''}
+        </div>
+      `).join('') + (matched.length > 80 ? `<div class="text-center text-xs text-slate-500 py-2">Hiển thị 80/${matched.length} kết quả đầu tiên — gõ thêm từ khóa để thu hẹp.</div>` : '');
+    }
+
+    // ================= EVENT BINDINGS =================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      populateTopicSelects();
+      renderDashboard();
+
+      // Theme toggle
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Dashboard 4 steps
+      document.getElementById('step-btn-1').addEventListener('click', () => switchTab('lookup'));
+      document.getElementById('step-btn-2').addEventListener('click', () => switchTab('memorize'));
+      document.getElementById('step-btn-3').addEventListener('click', () => switchTab('practice'));
+      document.getElementById('step-btn-4').addEventListener('click', () => switchTab('exam'));
+
+      // Topic grid quick launch
+      document.getElementById('topic-grid').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const topic = btn.dataset.topic;
+        if (btn.dataset.action === 'topic-mem') {
+          document.getElementById('mem-group').value = 'ALL';
+          document.getElementById('mem-topic').value = topic;
+          document.getElementById('mem-status').value = 'ALL';
+          switchTab('memorize');
+        } else if (btn.dataset.action === 'topic-prac') {
+          document.getElementById('prac-filter').value = 'TOPIC:' + topic;
+          initPractice();
+          switchTab('practice');
+        }
+      });
+
+      // Reset progress
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        showModal('Đặt lại toàn bộ tiến độ?', 'Thao tác này sẽ xóa danh sách câu đã thuộc, câu làm sai và lịch sử thi thử trên thiết bị này.', () => {
+          state.mastered.clear();
+          state.wrongIds.clear();
+          state.errataRead = false;
+          state.examHistory = [];
+          state.exam = null;
+          lsSet('activeExam', null);
+          saveProgress();
+          renderDashboard();
+          showToast('Đã đặt lại toàn bộ tiến độ.');
+        });
+      });
+
+      // Golden rules toggle
+      document.getElementById('btn-toggle-rules').addEventListener('click', () => {
+        const body = document.getElementById('golden-rules-body');
+        const btn = document.getElementById('btn-toggle-rules');
+        const hidden = body.classList.toggle('hidden');
+        btn.textContent = hidden ? 'Mở xem' : 'Thu gọn';
+      });
+
+      // Memorize controls
+      ['mem-group', 'mem-topic', 'mem-status', 'mem-hide-wrong-opts'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          state.memCardIdx = 0;
+          renderMemorize();
+        });
+      });
+      document.getElementById('mem-view-list').addEventListener('click', () => {
+        state.memView = 'list';
+        document.getElementById('mem-view-list').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm';
+        document.getElementById('mem-view-card').className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-300';
+        renderMemorize();
+      });
+      document.getElementById('mem-view-card').addEventListener('click', () => {
+        state.memView = 'card';
+        document.getElementById('mem-view-card').className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-slate-700 shadow-sm';
+        document.getElementById('mem-view-list').className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-300';
+        renderMemorize();
+      });
+      document.getElementById('mem-list-container').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action="toggle-master"]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (state.mastered.has(id)) state.mastered.delete(id);
+        else state.mastered.add(id);
+        saveProgress();
+        renderMemorize();
+      });
+      document.getElementById('mem-card-prev').addEventListener('click', () => { state.memCardIdx--; renderMemorize(); });
+      document.getElementById('mem-card-next').addEventListener('click', () => { state.memCardIdx++; renderMemorize(); });
+      document.getElementById('mem-card-master').addEventListener('click', () => {
+        const q = state.memFiltered[state.memCardIdx];
+        if (!q) return;
+        if (state.mastered.has(q.id)) state.mastered.delete(q.id);
+        else state.mastered.add(q.id);
+        saveProgress();
+        renderMemorize();
+      });
+
+      // Practice controls
+      document.getElementById('prac-filter').addEventListener('change', initPractice);
+      document.getElementById('prac-restart').addEventListener('click', initPractice);
+      document.getElementById('prac-opts').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action="prac-pick"]');
+        if (!btn) return;
+        pickPracticeOption(parseInt(btn.dataset.orig, 10));
+      });
+      document.getElementById('prac-prev').addEventListener('click', () => {
+        if (state.pracIdx > 0) { state.pracIdx--; renderPractice(); }
+      });
+      document.getElementById('prac-next').addEventListener('click', () => {
+        if (state.pracIdx < state.pracList.length - 1) { state.pracIdx++; renderPractice(); }
+        else showToast('Bạn đã đến câu cuối cùng trong lượt luyện này!');
+      });
+      document.getElementById('prac-toggle-master').addEventListener('click', () => {
+        const q = state.pracList[state.pracIdx];
+        if (!q) return;
+        if (state.mastered.has(q.id)) state.mastered.delete(q.id);
+        else state.mastered.add(q.id);
+        saveProgress();
+        renderPractice();
+      });
+
+      // Exam presets & setup
+      document.querySelectorAll('.exam-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.exam-preset').forEach(b => {
+            b.classList.remove('border-2', 'border-blue-600', 'bg-blue-50/50', 'dark:bg-blue-950/30');
+            b.classList.add('border', 'border-slate-200', 'dark:border-slate-700');
+          });
+          btn.classList.remove('border', 'border-slate-200', 'dark:border-slate-700');
+          btn.classList.add('border-2', 'border-blue-600', 'bg-blue-50/50', 'dark:bg-blue-950/30');
+
+          const p = btn.dataset.preset;
+          if (p === 'mix50') {
+            document.getElementById('exam-scope').value = 'ALL';
+            document.getElementById('exam-count').value = 50;
+            document.getElementById('exam-minutes').value = 45;
+          } else if (p === 'vc40') {
+            document.getElementById('exam-scope').value = 'Hóa Đại Cương – Vô Cơ';
+            document.getElementById('exam-count').value = 40;
+            document.getElementById('exam-minutes').value = 35;
+          } else if (p === 'hc40') {
+            document.getElementById('exam-scope').value = 'Hóa Hữu Cơ 1';
+            document.getElementById('exam-count').value = 40;
+            document.getElementById('exam-minutes').value = 35;
+          }
+        });
+      });
+
+      document.getElementById('btn-start-exam').addEventListener('click', startNewExam);
+      document.getElementById('btn-resume-exam').addEventListener('click', () => {
+        const saved = lsGet('activeExam', null);
+        if (saved) {
+          saved.active = true;
+          state.exam = saved;
+          renderExamTab();
+        }
+      });
+      document.getElementById('btn-discard-exam').addEventListener('click', () => {
+        lsSet('activeExam', null);
+        state.exam = null;
+        renderExamTab();
+      });
+
+      // Exam active interactions
+      document.getElementById('exam-opts').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action="exam-pick"]');
+        if (!btn || !state.exam) return;
+        const item = state.exam.items[state.exam.idx];
+        state.exam.answers[item.id] = parseInt(btn.dataset.orig, 10);
+        lsSet('activeExam', state.exam);
+        renderExamQuestion();
+      });
+      document.getElementById('exam-flag-btn').addEventListener('click', () => {
+        if (!state.exam) return;
+        const id = state.exam.items[state.exam.idx].id;
+        if (state.exam.flags[id]) delete state.exam.flags[id];
+        else state.exam.flags[id] = true;
+        lsSet('activeExam', state.exam);
+        renderExamQuestion();
+      });
+      document.getElementById('exam-prev').addEventListener('click', () => {
+        if (state.exam && state.exam.idx > 0) { state.exam.idx--; renderExamQuestion(); }
+      });
+      document.getElementById('exam-next').addEventListener('click', () => {
+        if (state.exam && state.exam.idx < state.exam.items.length - 1) { state.exam.idx++; renderExamQuestion(); }
+      });
+      document.getElementById('exam-nav-grid').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action="exam-jump"]');
+        if (!btn || !state.exam) return;
+        state.exam.idx = parseInt(btn.dataset.idx, 10);
+        renderExamQuestion();
+      });
+      document.getElementById('btn-submit-exam').addEventListener('click', () => {
+        if (!state.exam) return;
+        const unanswered = state.exam.items.length - Object.keys(state.exam.answers).length;
+        const msg = unanswered > 0
+          ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn chắc chắn muốn nộp bài ngay bây giờ?`
+          : 'Bạn đã hoàn thành tất cả câu hỏi. Xác nhận nộp bài để chấm điểm?';
+        showModal('Nộp bài thi CBT?', msg, finishExam);
+      });
+
+      // Exam result actions
+      document.getElementById('btn-exam-new').addEventListener('click', () => {
+        state.lastExamResult = null;
+        renderExamTab();
+      });
+      document.getElementById('btn-exam-practice-wrong').addEventListener('click', () => {
+        document.getElementById('prac-filter').value = 'WRONG';
+        initPractice();
+        switchTab('practice');
+      });
+      document.querySelectorAll('.rev-filter').forEach(b => {
+        b.addEventListener('click', () => {
+          state.revFilter = b.dataset.rev;
+          renderExamResult();
+        });
+      });
+
+      // Lookup search & export
+      document.getElementById('lookup-input').addEventListener('input', renderLookup);
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(QUESTION_BANK, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ngan_hang_hoa_hubt_194_cau.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file JSON 194 câu!');
+      });
+
+      // Modal buttons
+      document.getElementById('modal-cancel').addEventListener('click', closeModal);
+      document.getElementById('modal-ok').addEventListener('click', () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+
+      // Keyboard shortcuts for Practice & Exam
+      document.addEventListener('keydown', e => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (!document.getElementById('app-modal').classList.contains('hidden')) return;
+
+        if (state.tab === 'practice' && state.pracList.length) {
+          if (e.key >= '1' && e.key <= '5') {
+            const idx = parseInt(e.key, 10) - 1;
+            const q = state.pracList[state.pracIdx];
+            const shuf = state.pracShuffled[q.id];
+            if (shuf && shuf[idx]) pickPracticeOption(shuf[idx].origIdx);
+          } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+            if (state.pracIdx < state.pracList.length - 1) { state.pracIdx++; renderPractice(); }
+          } else if (e.key === 'ArrowLeft') {
+            if (state.pracIdx > 0) { state.pracIdx--; renderPractice(); }
+          }
+        } else if (state.tab === 'exam' && state.exam && state.exam.active) {
+          if (e.key >= '1' && e.key <= '5') {
+            const idx = parseInt(e.key, 10) - 1;
+            const item = state.exam.items[state.exam.idx];
+            if (item && item.optsOrder[idx] !== undefined) {
+              state.exam.answers[item.id] = item.optsOrder[idx];
+              lsSet('activeExam', state.exam);
+              renderExamQuestion();
+            }
+          } else if (e.key === 'ArrowRight') {
+            if (state.exam.idx < state.exam.items.length - 1) { state.exam.idx++; renderExamQuestion(); }
+          } else if (e.key === 'ArrowLeft') {
+            if (state.exam.idx > 0) { state.exam.idx--; renderExamQuestion(); }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
